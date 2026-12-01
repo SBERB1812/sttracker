@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="A personal collection tracker for Shop Titans gear, materials, crystals, and stones.">
+  <title>Shop Titans Tracker</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10171e;
+      --panel: #18232d;
+      --panel-soft: #1c2934;
+      --line: #2b3a46;
+      --text: #edf2f2;
+      --muted: #91a1ab;
+      --gold: #e8bb67;
+      --gold-dim: #806338;
+      --green: #67c38a;
+      --blue: #66a9e8;
+      --purple: #b185e4;
+      --yellow: #f0c75d;
+      --white: #dce5eb;
+      --danger: #e28375;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% -15%, rgba(80, 111, 130, .2), transparent 40%),
+        var(--bg);
+      font: 14px/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app-shell { max-width: 1500px; margin: 0 auto; padding: 28px 34px 40px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-mark {
+      width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center;
+      border: 1px solid #6b5938; border-radius: 12px; color: var(--gold);
+      background: linear-gradient(145deg, #342c20, #22251f); font-size: 22px;
+      box-shadow: inset 0 1px rgba(255,255,255,.07);
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: .03em; font-weight: 720; }
+    .brand p { margin: 1px 0 0; color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .save-state { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 7px; }
+    .save-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(103,195,138,.5); }
+    .quiet-button {
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px;
+      background: #19242d; color: #b3c0c6; cursor: pointer; transition: .18s ease;
+    }
+    .quiet-button:hover { border-color: #53636d; color: var(--text); background: #202e38; }
+    .hero {
+      display: flex; align-items: end; justify-content: space-between; gap: 22px;
+      padding: 26px 28px; margin-bottom: 19px; border: 1px solid #34424a;
+      border-radius: 17px;
+      background:
+        linear-gradient(105deg, rgba(28, 42, 49, .96), rgba(27, 38, 45, .72)),
+        radial-gradient(ellipse at 85% 50%, rgba(222, 173, 91, .16), transparent 38%);
+      box-shadow: 0 14px 40px rgba(0,0,0,.12);
+    }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .17em; font-size: 10px; font-weight: 750; }
+    .hero h2 { margin: 6px 0 5px; font-size: clamp(24px, 3vw, 33px); line-height: 1.15; letter-spacing: -.025em; }
+    .hero p { margin: 0; max-width: 530px; color: #a4b1b8; font-size: 13px; }
+    .hero-progress { width: 230px; flex: 0 0 auto; }
+    .progress-copy { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+    .progress-copy span:first-child { color: #b1bdc2; font-size: 11px; }
+    .progress-copy strong { color: var(--gold); font-size: 20px; font-variant-numeric: tabular-nums; }
+    .progress-track { height: 7px; border-radius: 99px; overflow: hidden; background: #34434a; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #bc8e4a, #f1cf7a); transition: width .25s ease; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 21px; }
+    .stat-card { display: flex; align-items: center; gap: 13px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 12px; background: rgba(24,35,45,.8); }
+    .stat-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--gold); background: rgba(232,187,103,.1); font-size: 17px; }
+    .stat-value { display: block; font-size: 18px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stat-label { color: var(--muted); font-size: 11px; }
+    .workspace { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 18px; align-items: start; }
+    .sidebar { padding: 17px 11px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(24,35,45,.82); }
+    .side-label { margin: 0 10px 10px; color: #758691; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; font-weight: 750; }
+    .nav-list { display: grid; gap: 4px; }
+    .nav-button {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 10px; border: 0; border-radius: 9px; text-align: left;
+      color: #aab7bd; background: transparent; cursor: pointer; transition: .18s ease;
+    }
+    .nav-button:hover { color: var(--text); background: rgba(255,255,255,.045); }
+    .nav-button.active { color: #f2d594; background: rgba(232,187,103,.12); box-shadow: inset 2px 0 var(--gold); }
+    .nav-name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .nav-icon { width: 20px; text-align: center; font-size: 16px; }
+    .nav-count { color: #84939a; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .sidebar-note { margin: 19px 8px 2px; padding-top: 15px; border-top: 1px solid var(--line); color: #83929a; font-size: 11px; line-height: 1.55; }
+    .main-panel { min-width: 0; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 2px 1px 13px; }
+    .section-heading h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+    .section-heading p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+    .toolbar-actions { display: flex; align-items: center; gap: 9px; }
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; top: 8px; left: 11px; color: #84939c; pointer-events: none; }
+    .search-input {
+      width: 205px; padding: 8px 11px 8px 32px; border: 1px solid var(--line); border-radius: 9px;
+      outline: 0; color: var(--text); background: #18232d; font-size: 12px;
+    }
+    .search-input:focus { border-color: #997844; box-shadow: 0 0 0 3px rgba(232,187,103,.09); }
+    .search-input::placeholder { color: #778790; }
+    .filter-button { white-space: nowrap; font-size: 12px; padding: 8px 10px; }
+    .filter-button[aria-pressed="true"] { border-color: #897244; color: #f0d48e; background: rgba(232,187,103,.11); }
+    .subnav { display: flex; gap: 7px; overflow-x: auto; padding: 2px 1px 13px; scrollbar-width: thin; }
+    .subnav-button { white-space: nowrap; padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; color: #9cabb2; background: #17212a; cursor: pointer; font-size: 11px; transition: .16s ease; }
+    .subnav-button:hover { border-color: #50606a; color: var(--text); }
+    .subnav-button.active { border-color: #846c42; color: #eed394; background: rgba(232,187,103,.1); }
+    .item-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+    .item-card { min-width: 0; padding: 15px 15px 13px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, rgba(28,41,51,.98), rgba(24,35,44,.95)); transition: border-color .18s ease, transform .18s ease; }
+    .item-card:hover { border-color: #43545d; transform: translateY(-1px); }
+    .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .item-title-wrap { min-width: 0; }
+    .item-title { overflow: hidden; margin: 0; font-size: 14px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
+    .item-kind { margin-top: 2px; color: #84939b; font-size: 10px; }
+    .item-count { flex: 0 0 auto; color: #9caab0; font-size: 10px; font-variant-numeric: tabular-nums; }
+    .rarity-list { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-top: 14px; }
+    .rarity-option { min-width: 0; position: relative; }
+    .rarity-check { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .rarity-label {
+      display: flex; min-height: 31px; align-items: center; justify-content: center; gap: 4px;
+      padding: 4px 3px; border: 1px solid var(--line); border-radius: 7px; cursor: pointer;
+      color: var(--rarity); background: rgba(12,19,25,.35); font-size: 9px; font-weight: 650;
+      transition: .16s ease;
+    }
+    .rarity-label:hover { border-color: currentColor; }
+    .rarity-check:focus-visible + .rarity-label { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .rarity-check:checked + .rarity-label { color: var(--rarity); border-color: var(--rarity); background: color-mix(in srgb, var(--rarity) 13%, transparent); }
+    .rarity-label::before { content: ""; width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--rarity); opacity: .8; }
+    .tier-0 { --rarity: var(--white); }
+    .tier-1 { --rarity: var(--green); }
+    .tier-2 { --rarity: var(--blue); }
+    .tier-3 { --rarity: var(--purple); }
+    .tier-4 { --rarity: var(--yellow); }
+    .empty-state { grid-column: 1/-1; padding: 44px 20px; border: 1px dashed #3b4a53; border-radius: 12px; text-align: center; color: var(--muted); }
+    .empty-state strong { display: block; margin-bottom: 3px; color: var(--text); font-size: 14px; }
+    .footer-note { margin: 17px 1px 0; color: #72828b; font-size: 10px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 900px) {
+      .app-shell { padding: 23px 20px 34px; }
+      .workspace { grid-template-columns: 185px minmax(0,1fr); gap: 13px; }
+      .item-grid { grid-template-columns: 1fr; }
+      .hero-progress { width: 190px; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: 16px 13px 28px; }
+      .topbar { margin-bottom: 18px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand h1 { font-size: 16px; }
+      .save-state { display: none; }
+      .quiet-button { padding: 7px 9px; font-size: 11px; }
+      .hero { display: block; padding: 21px 19px; }
+      .hero-progress { width: 100%; margin-top: 18px; }
+      .stats { gap: 7px; margin-bottom: 14px; }
+      .stat-card { display: block; padding: 11px 9px; }
+      .stat-icon { width: 29px; height: 29px; margin-bottom: 7px; font-size: 14px; }
+      .stat-value { font-size: 16px; }
+      .stat-label { font-size: 10px; }
+      .workspace { display: block; }
+      .sidebar { margin-bottom: 16px; padding: 11px; overflow: hidden; }
+      .side-label { margin: 0 3px 8px; }
+      .nav-list { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 1px; }
+      .nav-button { width: auto; flex: 0 0 auto; gap: 8px; padding: 8px 9px; }
+      .nav-button.active { box-shadow: inset 0 -2px var(--gold); }
+      .nav-count { display: none; }
+      .nav-name { gap: 6px; font-size: 11px; }
+      .nav-icon { font-size: 14px; }
+      .sidebar-note { display: none; }
+      .toolbar { align-items: flex-start; }
+      .toolbar-actions { gap: 6px; }
+      .search-input { width: min(37vw, 165px); }
+      .filter-button { padding: 8px; }
+      .section-heading h3 { font-size: 16px; }
+      .section-heading p { max-width: 125px; }
+      .item-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 390px) {
+      .toolbar { display: block; }
+      .toolbar-actions { margin-top: 10px; }
+      .search-wrap, .search-input { flex: 1; width: 100%; }
+      .rarity-label { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⚒</div>
+        <div>
+          <h1>Shop Titans Tracker</h1>
+          <p>Your collection, all in one place</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="save-state"><span class="save-dot"></span>Saved on this device</span>
+        <button class="quiet-button" id="reset-button" type="button" title="Clear all tracked discoveries">Reset progress</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome-title">
+      <div>
+        <div class="eyebrow">The collection ledger</div>
+        <h2 id="welcome-title">Every great shop starts<br>with a full inventory.</h2>
+        <p>Keep track of every quality you've crafted or collected. Your progress saves automatically in this browser.</p>
+      </div>
+      <div class="hero-progress">
+        <div class="progress-copy"><span>Overall collection</span><strong id="progress-percent">0%</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Overall collection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Collection summary">
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">✦</div>
+        <div><span class="stat-value" id="tracked-count">0</span><span class="stat-label"> qualities collected</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">▤</div>
+        <div><span class="stat-value" id="total-count">0</span><span class="stat-label"> total to discover</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">◈</div>
+        <div><span class="stat-value" id="category-count">5</span><span class="stat-label"> collection categories</span></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Collection categories">
+        <p class="side-label">Your collections</p>
+        <nav class="nav-list" id="category-nav"></nav>
+        <p class="sidebar-note">Mark a quality when you add it to your collection. Your checklist is saved privately on this device.</p>
+      </aside>
+
+      <main class="main-panel">
+        <div class="toolbar">
+          <div class="section-heading">
+            <h3 id="section-title">Weapons</h3>
+            <p id="section-subtitle">Track every weapon in your shop</p>
+          </div>
+          <div class="toolbar-actions">
+            <label class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="visually-hidden">Search items</span>
+              <input class="search-input" id="search-input" type="search" placeholder="Search collection…" autocomplete="off">
+            </label>
+            <button class="quiet-button filter-button" id="missing-button" type="button" aria-pressed="false">Missing only</button>
+          </div>
+        </div>
+        <div class="subnav" id="subcategory-nav" aria-label="Filter by item type"></div>
+        <div class="item-grid" id="item-grid" aria-live="polite"></div>
+        <p class="footer-note">Quality tiers: Normal · Superior · Flawless · Epic · Legendary</p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const tiers = ["Normal", "Superior", "Flawless", "Epic", "Legendary"];
+    const collections = [
+      {
+        id: "weapons", label: "Weapons", icon: "⚔", description: "Track every weapon in your shop",
+        groups: {
+          "Swords": ["Broadsword", "Katana", "Cutlass", "Claymore", "Rapier"],
+          "Axes": ["Battle Axe", "War Axe", "Double Axe", "Hatchet"],
+          "Daggers": ["Dagger", "Dirk", "Stiletto", "Kris"],
+          "Maces": ["Mace", "War Hammer", "Morning Star", "Flail"],
+          "Bows": ["Shortbow", "Longbow", "Recurve Bow", "Crossbow"],
+          "Spears": ["Spear", "Lance", "Trident", "Halberd"],
+          "Magic": ["Wand", "Staff", "Tome", "Orb"],
+          "Firearms": ["Pistol", "Musket", "Hand Cannon"],
+          "Instruments": ["Lute", "Harp", "War Drum"]
+        }
+      },
+      {
+        id: "armor", label: "Armor", icon: "⬡", description: "Keep tabs on your protective gear",
+        groups: {
+          "Headwear": ["Leather Cap", "Iron Helm", "Wizard Hat", "Crown"],
+          "Body Armor": ["Leather Armor", "Chainmail", "Plate Armor", "Robe"],
+          "Gloves": ["Leather Gloves", "Iron Gauntlets", "Silk Gloves"],
+          "Footwear": ["Leather Boots", "Iron Greaves", "Traveling Shoes"],
+          "Shields": ["Wooden Shield", "Tower Shield", "Kite Shield", "Buckler"],
+          "Cloaks": ["Traveler's Cloak", "Mage's Mantle", "Royal Cape"]
+        }
+      },
+      {
+        id: "misc", label: "Miscellaneous", icon: "✧", description: "Accessories and useful shop goods",
+        groups: {
+          "Accessories": ["Amulet", "Ring", "Bracelet", "Lucky Charm"],
+          "Trinkets": ["Pocket Watch", "Sundial", "Spyglass", "Compass"],
+          "Consumables": ["Health Potion", "Mana Potion", "Elixir", "Antidote"],
+          "Components": ["Leather", "Iron Ingot", "Wooden Plank", "Fabric"]
+        }
+      },
+      {
+        id: "crystals", label: "Crystals", icon: "◇", description: "Record the crystals in your collection",
+        groups: {
+          "Elemental": ["Fire Crystal", "Ice Crystal", "Wind Crystal", "Earth Crystal"],
+          "Arcane": ["Arcane Crystal", "Astral Crystal", "Void Crystal"],
+          "Precious": ["Ruby Crystal", "Sapphire Crystal", "Emerald Crystal", "Diamond Crystal"]
+        }
+      },
+      {
+        id: "stones", label: "Stones", icon: "⬟", description: "Track stones and precious gems",
+        groups: {
+          "Gems": ["Ruby", "Sapphire", "Emerald", "Diamond", "Amethyst"],
+          "Crafting Stones": ["Granite", "Marble", "Obsidian", "Limestone"],
+          "Enhancement": ["Flawed Stone", "Polished Stone", "Runestone", "Moonstone"]
+        }
+      }
+    ];
+
+    const storageKey = "shop-titans-tracker-v1";
+    let progress = loadProgress();
+    let activeCategory = collections[0].id;
+    let activeSubcategory = "All";
+    let missingOnly = false;
+    let searchTerm = "";
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+      } catch (error) {
+        console.warn("Could not read saved tracker progress.", error);
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(progress));
+        document.querySelector(".save-state").innerHTML = '<span class="save-dot"></span>Saved on this device';
+      } catch (error) {
+        console.error("Could not save tracker progress.", error);
+        document.querySelector(".save-state").textContent = "Could not save";
+      }
+    }
+
+    function getEntries(collection) {
+      return Object.entries(collection.groups).flatMap(([subcategory, names]) =>
+        names.map(name => ({ name, subcategory, key: `${collection.id}:${name}` }))
+      );
+    }
+
+    function getCollectedCount(entry) {
+      const selected = progress[entry.key];
+      return Array.isArray(selected) ? selected.filter(Boolean).length : 0;
+    }
+
+    function renderNavigation() {
+      const nav = document.getElementById("category-nav");
+      nav.innerHTML = collections.map(collection => {
+        const entries = getEntries(collection);
+        const collected = entries.reduce((sum, entry) => sum + getCollectedCount(entry), 0);
+        return `<button class="nav-button${collection.id === activeCategory ? " active" : ""}" type="button" data-category="${collection.id}" aria-current="${collection.id === activeCategory ? "page" : "false"}">
+          <span class="nav-name"><span class="nav-icon" aria-hidden="true">${collection.icon}</span>${collection.label}</span>
+          <span class="nav-count">${collected}/${entries.length * tiers.length}</span>
+        </button>`;
+      }).join("");
+      nav.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        activeSubcategory = "All";
+        render();
+      }));
+    }
+
+    function renderSubcategories(collection) {
+      const nav = document.getElementById("subcategory-nav");
+      const names = ["All", ...Object.keys(collection.groups)];
+      nav.innerHTML = names.map(name => `<button class="subnav-button${name === activeSubcategory ? " active" : ""}" type="button" data-subcategory="${name}">${name}</button>`).join("");
+      nav.querySelectorAll("[data-subcategory]").forEach(button => button.addEventListener("click", () => {
+        activeSubcategory = button.dataset.subcategory;
+        renderItems(collection);
+        renderSubcategories(collection);
+      }));
+    }
+
+    function renderItems(collection) {
+      const grid = document.getElementById("item-grid");
+      const query = searchTerm.trim().toLocaleLowerCase();
+      const entries = getEntries(collection).filter(entry => {
+        const matchesSubcategory = activeSubcategory === "All" || entry.subcategory === activeSubcategory;
+        const matchesSearch = !query || entry.name.toLocaleLowerCase().includes(query) || entry.subcategory.toLocaleLowerCase().includes(query);
+        const matchesMissing = !missingOnly || getCollectedCount(entry) < tiers.length;
+        return matchesSubcategory && matchesSearch && matchesMissing;
+      });
+
+      if (!entries.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>No items found</strong>${missingOnly ? "Everything here is collected, or try a different search." : "Try another search or collection filter."}</div>`;
+        return;
+      }
+
+      grid.innerHTML = entries.map(entry => {
+        const selected = Array.isArray(progress[entry.key]) ? progress[entry.key] : [];
+        return `<article class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap"><h4 class="item-title">${escapeHTML(entry.name)}</h4><div class="item-kind">${escapeHTML(entry.subcategory)}</div></div>
+            <span class="item-count">${getCollectedCount(entry)}/5</span>
+          </div>
+          <div class="rarity-list" role="group" aria-label="${escapeHTML(entry.name)} qualities">
+            ${tiers.map((tier, index) => `<div class="rarity-option tier-${index}">
+              <input class="rarity-check" type="checkbox" id="${escapeHTML(entry.key)}-${index}" data-item="${escapeHTML(entry.key)}" data-tier="${index}" ${selected[index] ? "checked" : ""}>
+              <label class="rarity-label" for="${escapeHTML(entry.key)}-${index}" title="${tier}">${tier}</label>
+            </div>`).join("")}
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".rarity-check").forEach(input => input.addEventListener("change", () => {
+        const key = input.dataset.item;
+        const selected = Array.isArray(progress[key]) ? progress[key].slice(0, tiers.length) : [false, false, false, false, false];
+        selected[Number(input.dataset.tier)] = input.checked;
+        if (selected.some(Boolean)) progress[key] = selected;
+        else delete progress[key];
+        saveProgress();
+        render();
+      }));
+    }
+
+    function renderSummary() {
+      const allEntries = collections.flatMap(getEntries);
+      const collected = allEntries.reduce((sum, entry) => sum + getCollectedCount(entry), 0);
+      const total = allEntries.length * tiers.length;
+      const percent = total ? collected / total * 100 : 0;
+      const displayedPercent = percent === 0 || percent === 100 ? `${percent}%` : `${percent.toFixed(1)}%`;
+      document.getElementById("tracked-count").textContent = collected.toLocaleString();
+      document.getElementById("total-count").textContent = total.toLocaleString();
+      document.getElementById("progress-percent").textContent = displayedPercent;
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+      document.getElementById("progress-bar").setAttribute("aria-valuenow", percent.toFixed(1));
+      renderNavigation();
+    }
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function render() {
+      const collection = collections.find(item => item.id === activeCategory);
+      document.getElementById("section-title").textContent = collection.label;
+      document.getElementById("section-subtitle").textContent = collection.description;
+      renderSummary();
+      renderSubcategories(collection);
+      renderItems(collection);
+    }
+
+    document.getElementById("search-input").addEventListener("input", event => {
+      searchTerm = event.target.value;
+      renderItems(collections.find(item => item.id === activeCategory));
+    });
+    document.getElementById("missing-button").addEventListener("click", event => {
+      missingOnly = !missingOnly;
+      event.currentTarget.setAttribute("aria-pressed", String(missingOnly));
+      renderItems(collections.find(item => item.id === activeCategory));
+    });
+    document.getElementById("reset-button").addEventListener("click", () => {
+      if (!Object.keys(progress).length) return;
+      if (!window.confirm("Clear all collection progress on this device? This cannot be undone.")) return;
+      progress = {};
+      saveProgress();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

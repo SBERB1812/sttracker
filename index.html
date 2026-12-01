@@ -95,6 +95,8 @@
     .nav-name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
     .nav-icon { width: 20px; text-align: center; font-size: 16px; }
     .nav-count { color: #84939a; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .nav-meta { display: flex; align-items: center; gap: 7px; }
+    .nav-percent { color: var(--gold); font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; }
     .sidebar-note { margin: 19px 8px 2px; padding-top: 15px; border-top: 1px solid var(--line); color: #83929a; font-size: 11px; line-height: 1.55; }
     .main-panel { min-width: 0; }
     .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 2px 1px 13px; }
@@ -111,17 +113,37 @@
     .search-input::placeholder { color: #778790; }
     .filter-button { white-space: nowrap; font-size: 12px; padding: 8px 10px; }
     .filter-button[aria-pressed="true"] { border-color: #897244; color: #f0d48e; background: rgba(232,187,103,.11); }
+    .unlock-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 1px 11px; }
+    .unlock-filter { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; color: #aab7bd; background: #18232d; cursor: pointer; font-size: 10px; white-space: nowrap; }
+    .unlock-filter input { width: 13px; height: 13px; margin: 0; accent-color: var(--gold); }
     .subnav { display: flex; gap: 7px; overflow-x: auto; padding: 2px 1px 13px; scrollbar-width: thin; }
     .subnav-button { white-space: nowrap; padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; color: #9cabb2; background: #17212a; cursor: pointer; font-size: 11px; transition: .16s ease; }
     .subnav-button:hover { border-color: #50606a; color: var(--text); }
     .subnav-button.active { border-color: #846c42; color: #eed394; background: rgba(232,187,103,.1); }
     .item-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
-    .item-card { min-width: 0; padding: 15px 15px 13px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, rgba(28,41,51,.98), rgba(24,35,44,.95)); transition: border-color .18s ease, transform .18s ease; }
-    .item-card:hover { border-color: #43545d; transform: translateY(-1px); }
+    .item-card { min-width: 0; padding: 15px 15px 13px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, rgba(28,41,51,.98), rgba(24,35,44,.95)); transition: border-color .18s ease; }
+    .item-card:hover { border-color: #43545d; }
+    .item-card.milestone-complete, .item-card.milestone-complete:hover { border-color: var(--gold); }
+    .item-card.requires-unlock { filter: grayscale(1); opacity: .55; }
+    .item-card.fully-complete, .item-card.fully-complete:hover {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #5b4927, #40351f);
+    }
     .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .item-title-wrap { min-width: 0; }
-    .item-title { overflow: hidden; margin: 0; font-size: 14px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
+    .item-title-row { min-width: 0; display: flex; align-items: center; gap: 8px; }
+    .item-title { min-width: 0; flex: 1 1 auto; overflow: hidden; margin: 0; font-size: 14px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
+    .unlocked-toggle { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; color: #aab7bd; cursor: pointer; font-size: 9px; white-space: nowrap; }
+    .unlocked-toggle input { width: 13px; height: 13px; margin: 0; accent-color: var(--gold); }
+    .unlocked-toggle .antique-store-icon { width: 12px; height: 12px; flex: 0 0 12px; object-fit: contain; vertical-align: middle; }
+    .item-heading { min-width: 0; display: flex; align-items: center; gap: 8px; }
     .item-kind { margin-top: 2px; color: #84939b; font-size: 10px; }
+    .item-level {
+      width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center;
+      border: 1px solid var(--gold-dim); border-radius: 50%;
+      color: var(--gold); background: rgba(232,187,103,.1); font-size: 10px;
+      font-weight: 700; font-variant-numeric: tabular-nums;
+    }
     .item-count { flex: 0 0 auto; color: #9caab0; font-size: 10px; font-variant-numeric: tabular-nums; }
     .rarity-list { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-top: 14px; }
     .rarity-option { min-width: 0; position: relative; }
@@ -136,6 +158,21 @@
     .rarity-check:focus-visible + .rarity-label { outline: 2px solid var(--gold); outline-offset: 2px; }
     .rarity-check:checked + .rarity-label { color: var(--rarity); border-color: var(--rarity); background: color-mix(in srgb, var(--rarity) 13%, transparent); }
     .rarity-label::before { content: ""; width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--rarity); opacity: .8; }
+    .item-milestones { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(43,58,70,.7); }
+    .completion-toggles { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .milestone-toggle { display: inline-flex; align-items: center; gap: 7px; color: #aab7bd; cursor: pointer; font-size: 10px; }
+    .milestone-toggle input { width: 14px; height: 14px; margin: 0; accent-color: var(--green); }
+    .item-levels { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .level-group { display: flex; align-items: center; gap: 4px; }
+    .level-label { margin-right: 2px; color: #84939b; font-size: 9px; }
+    .level-button { min-width: 20px; padding: 3px 4px; border: 1px solid var(--line); border-radius: 6px; color: #aab7bd; background: rgba(12,19,25,.35); cursor: pointer; font-size: 9px; }
+    .level-button:hover { border-color: var(--purple); color: var(--text); }
+    .level-button[aria-pressed="true"] {
+      border-color: var(--gold); color: #ffe4a6; background: rgba(232,187,103,.22);
+      box-shadow: inset 0 0 0 1px rgba(232,187,103,.18);
+    }
+    .level-button:disabled { opacity: .45; cursor: not-allowed; }
+    .milestone-toggle input:focus-visible, .level-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .tier-0 { --rarity: var(--white); }
     .tier-1 { --rarity: var(--green); }
     .tier-2 { --rarity: var(--blue); }
@@ -215,7 +252,7 @@
       <div>
         <div class="eyebrow">The collection ledger</div>
         <h2 id="welcome-title">Every great shop starts<br>with a full inventory.</h2>
-        <p>Keep track of every quality you've crafted or collected. Your progress saves automatically in this browser.</p>
+        <p>Track every quality, completed milestone, Starforged status, and progression level. Your progress saves automatically in this browser.</p>
       </div>
       <div class="hero-progress">
         <div class="progress-copy"><span>Overall collection</span><strong id="progress-percent">0%</strong></div>
@@ -244,7 +281,7 @@
       <aside class="sidebar" aria-label="Collection categories">
         <p class="side-label">Your collections</p>
         <nav class="nav-list" id="category-nav"></nav>
-        <p class="sidebar-note">Mark a quality when you add it to your collection. Your checklist is saved privately on this device.</p>
+        <p class="sidebar-note">Track qualities, 100% milestones, Starforged status, and progression levels for each item. Your checklist is saved privately on this device.</p>
       </aside>
 
       <main class="main-panel">
@@ -262,9 +299,13 @@
             <button class="quiet-button filter-button" id="missing-button" type="button" aria-pressed="false">Missing only</button>
           </div>
         </div>
+        <div class="unlock-filters" role="group" aria-label="Filter locked items by unlock source">
+          <label class="unlock-filter"><input id="hide-locked-chests" type="checkbox"> Hide locked chest items</label>
+          <label class="unlock-filter"><input id="hide-locked-non-chests" type="checkbox"> Hide locked non-chest items</label>
+        </div>
         <div class="subnav" id="subcategory-nav" aria-label="Filter by item type"></div>
         <div class="item-grid" id="item-grid" aria-live="polite"></div>
-        <p class="footer-note">Quality tiers: Normal · Superior · Flawless · Epic · Legendary</p>
+        <p class="footer-note">Quality tiers: Normal · Superior · Flawless · Epic · Legendary · Ascension and Transcendent levels: 1 · 2 · 3</p>
       </main>
     </div>
   </div>
@@ -275,66 +316,1432 @@
       {
         id: "weapons", label: "Weapons", icon: "⚔", description: "Track every weapon in your shop",
         groups: {
-          "Swords": ["Broadsword", "Katana", "Cutlass", "Claymore", "Rapier"],
-          "Axes": ["Battle Axe", "War Axe", "Double Axe", "Hatchet"],
-          "Daggers": ["Dagger", "Dirk", "Stiletto", "Kris"],
-          "Maces": ["Mace", "War Hammer", "Morning Star", "Flail"],
-          "Bows": ["Shortbow", "Longbow", "Recurve Bow", "Crossbow"],
-          "Spears": ["Spear", "Lance", "Trident", "Halberd"],
-          "Magic": ["Wand", "Staff", "Tome", "Orb"],
-          "Firearms": ["Pistol", "Musket", "Hand Cannon"],
-          "Instruments": ["Lute", "Harp", "War Drum"]
+          "Swords": ["Squire Sword", "Arming Sword", "Gladius", "Arboreal Blade", "Zweihander", "Cutlass", "Imbued Blade", "Espada", "Hero's Sword", "Chocolicious Blade", "Katana", "Serrated Cinquedea", "Ruler of Rulers", "Battle Dadao", "Regal Blade", "Chronos Runeblade", "Bitterblack Blade", "Hackrazor Edge", "Celesteel Blade", "Damocles", "Luxurious Macuahuitl", "Crystalline Rapier", "Mythril Edge", "Seafarer Blade", "Gentleman's Blade", "Oversized Cleaver", "Caladbolg", "Dragon Dao", "Tiger Blade", "Vorpal Sword", "Elegant Rapier", "Tsukuyomi", "First Class Cutlass", "Excalibur", "Titan Sword", "Opulent Brand", "Épée d'Artagnan", "Thorn of Scorn", "Djinn Pyre", "Plasma Saber", "T-Rex Buster", "Zeus Thunderblade", "Durandal", "Platinum Greatsword", "Materia Blade", "Twin Fangs", "Kiku-Ichimonji", "Siren's Song", "Succubus Martyr", "Sword of the Sightless", "Twice Cursed", "Plutonium Blade", "Wolfbane Scissors", "Unearthed Blade", "Eclipsed Hookblade"],
+          "Axes": ["Wood Axe", "Hatchet", "Explorer's Axe", "Iron Chopper", "Dismantler's Pickaxe", "Molten Voulge", "Bardiche", "Cold Iron Axe", "Companion Axe", "Tomahawk", "Mesmerite Chopper", "Raptor Reaper", "Battleaxe", "Krooked Handaxe", "Stonesplitter", "Dwarven Greataxe", "Pickaxe of Greed", "Qian Chopper", "Raider Axe", "Copper Bite", "Axe of The Fifth", "Purgatory", "Executioner", "Kodiak Kleaver", "Opulent Grandaxe", "Terra Tyrannis", "Eclipsis", "Archfiend Dominion", "Jötunnbane", "Shroom Doom", "Beeswaxe", "Manticore Slayer", "Apex Goraxe", "Lover's Quarrel", "Onyx King Axe", "Crescent of Conquest", "Nilean Dawn", "Platinum War Axe", "Moltin' Crabcracker", "Edge Eternal", "Judgment Forgotten", "Judgment", "Axe of Wroth", "Axe of Froth", "Sundera Cataclys", "Scrap Chak-a-Chop", "Bogbound Terror", "Tenoch Tyrant", "Grim & Grin", "Axe of Sept", "Synthetic Armament"],
+          "Daggers": ["Ice Pick", "Shiv", "Kunai", "Swift Blade", "Imbued Dagger", "Stealth Knife", "Erudite Vector", "Balisong", "Assassin Tanto", "Sokka's Boomerang", "Ritual Dagger", "Bravestone's Knife", "Iced FlavorPop", "Cloudwalker Chakram", "Kingsguard", "Fountain Pen", "Juniper's Trowel", "Fishmonger", "Cookie Katar", "Levia Fang", "Troll Tooth", "Drillbit Dagger", "Luxurious Poignard", "Sultan Dagger", "Misericordia", "Lucky Strike", "Swan's Edge", "Nightmare Fellblade", "Ceremonial Katar", "Wiccan Dagger", "Kyoshi Warrior Fan", "Nightwing Bolt", "Last Breath", "Heartseeker", "Empress War Fan", "Celesteel Knuckles", "Opulent Tecpatl", "Sixth Sin", "Creature's Claw", "The Final Death", "Serial Quiller", "Ranger's Multitool", "Nocturne", "Electrifying Microphone", "Pizza Cutter", "Kraken Shank", "Mantis Sickle", "Platinum Katar", "Drakalos Dagger", "Windsworn", "Ghost Reaver", "Solaryn Sunslicer", "Cloudcarver", "Omnicarver"],
+          "Maces": ["Cudgel", "Darkwood Branch", "Spiked Cudgel", "Liberty Mace", "Warhammer", "Inflatable Maul", "Morning Star", "The Dead Weight", "First Morning Star", "Flanged Mace", "Titan Scepter", "Troublin Bludgeon", "Skull Crusher", "Button Masher", "Meteor Hammer", "Evening Star", "Mouse's Torch", "Peppermint Mallet", "Whack-O'-Lantern", "Powder Keg", "Tower of Thorns", "Striped Star", "Wallace Mallet", "Tenderizer", "Maker's Hammer", "Plumber's Hammer", "Mundra's Masher", "Opulent Maul", "Nautilus", "Sokka's Club", "Gaia Maul", "Sunglow Impact", "Thorium Hammer", "Drill Breaker", "Merry Christmace", "Eggshell Smasher", "Mjölnir", "Leathermaster's Mallet", "The M.A.U.L.", "Platinum Maul", "Smash Hit", "Crag Guardian", "Backfire Hammer", "Heart Thumper", "Lordly Scepter", "Forsaken Censer", "Ogre Lord Club", "Gilded Horsepower", "Four Wyrms Mace", "Hot Coconaught", "The Coconaught", "Antlered Warclub", "Draftmaker", "Pearlescent Nautilus", "Megaton Assimilator"],
+          "Bows": ["Tailwind", "Training Bow", "Elmwood Bow", "Grand Harp", "Reflex Bow", "Mundra's Hornbow", "Compound Bow", "Thunderbranch", "Hallowed Willow", "Deadeye", "Dragon Spine", "Bjorn's Bow", "Quetzal Wing", "Raptoria", "Darkeye's Bow", "Hotshot Bowgun", "L'Arabesque", "Cupid's Bow", "Yumi", "Horn of Light Lost", "Maplewood Gale", "Bramblebane", "Dragonwood Bow", "Jolly Ranger", "Gemini Strike", "Boughwrought Bow", "Rising Star", "Pinata Hunter", "Opulent Longbow", "Stormrend", "Elite Pathfinder", "Power Flipper", "Olympus", "Queen of Hearts", "Platinum Sniper", "Jindai Zakura", "Earthstrung Wings", "Grand Monarque", "Santa's Little Sniper", "Bloodmoon Nemesis", "Titan Shotkeeper", "Frostlancer", "Shooting Star", "Banana Royale", "Sacrilege", "Ornate Kaiyuan", "Pearlescent Bow", "King Kaching", "Anachron Resolute"],
+          "Spears": ["Javelin", "Hunting Spear", "Sturdy Pitchfork", "Bladed Spear", "Ranseur", "Warlord Halberd", "Bunbun Lance", "Trishula", "Reaching Wishbone", "Cu Chulainn's Lance", "Triton Lance", "Spetum", "Slumberthorn Curse", "Warrior Assegai", "Twicicle Javelin", "Fangtian Huaji", "Royal Halberd", "Olympian Javelin", "Star Lancer", "Sunset Yari", "Champion Lance", "Glade Lance", "Blackthorn Razor", "Luxurious Spear", "Hoartooth Lance", "Wyvern Glaive", "Scream Amplifier", "Birdbane Halberd", "Longinus", "Stellaria", "Fangtian Ji", "Holy Night Lance", "Jester Jouster", "Titania's Gift", "Opulent Halberd", "Pokey Parasol", "Propeller-Pike", "Heaven's Wrath", "Tianlong Lance", "Dire Kakivak", "Riptide", "Blackened Bardiche", "Blaze of Glory", "One-Winged Halberd", "Neptune's Authority", "Papertape Poker", "Platinum Lance", "Twilight Brionac", "Blossomblade", "Poseidon's Might", "It From the Crypt", "Mundra's Crystal Spear", "Paradox Entity"],
+          "Wands": ["Baton", "Elvenwood Wand", "Hexer's Wand", "Steel Rod", "Peppermint Cane", "Star Rod", "Chōchin Gohei", "Sylvanel", "Owl Wing Wand", "Ruby Wand", "The Original", "Wand of Midas", "Equinox Rod", "Evergreen Wand", "Grimar's Grand Wand", "Astral Conductor", "Moonlight Wand", "Opulent Wand", "Draconic Eyestalk", "Fork of Roasting", "Ivory Queen Rod", "Herald of the End", "Caduceus", "Lampcaster", "Pyroquartz Rod", "Pollux Focus", "Platinum Wand", "Widowmaker's Invoker", "Rod of Porcelain", "Eclipsed Wand", "La Rose", "Grimar's Starcaller", "NEO Unknown"],
+          "Staffs": ["Carved Branch", "Sturdy Cane", "Luxurious Stick", "Owl Perch", "Oak Staff", "Slithering Scepter", "Apprentice Staff", "Bo Staff", "Pizzamancer's Paddle", "Wiccan Broomstick", "Amber Staff", "Jade Scepter", "Elemental Dilettante", "Bug Catcher's Net", "Staff of Seasons", "Wizard Staff", "Lanternlight Holder", "Great Pagoda", "Mundra's Scepter", "Celestial Staff", "The Backscratcher", "Fluted Chime", "Phoenix Staff", "Imperial Aquila", "Zesty Scepter", "Tidebringer", "Transcendence", "Yawning Devourer", "Ashland Invoker", "Staff of Merriment", "Seraphim", "Gemologist Scepter", "Heartcaptor's Staff", "Ice Queen's Scepter", "Penumbra", "Tesla Powerstaff", "Pharaoh's Ankh", "Soulbinder Staff", "Opulent Staff", "Scepter of Xolimnul", "Platinum Scepter", "Yule's Herald", "Scepter of Ever-Wisdom", "Gravity Controller", "Cloud Nine", "Quetzadusa Staff", "Herald of Feykind", "Mother of Pearls", "Ebbstone Channeler", "Pure Heart Rod", "Royal Authority", "The Pain Brush", "Arcane Vane", "Tomb Staff of Doom", "Blackthorn Scepter", "Fragment of Apocal", "Dimensional Anchor"],
+          "Guns": ["Pellet Gun", "Handgun", "Smoothbore", "Snowball Launcher", "Long Rifle", "Blunderbuss", "Pellet Popper", "Banana Gun", "Boomstick", "Darkenbuss", "Kenora Mk. IV", "Rusty Shotty", "Prototype Gatling", "Handcask '65", "Dragonator", "Oxen Impact", "The Messenger", "Dogbone Blaster", "Opulent Pistol", "Omega Disintegrator", "Gift-Wrap Rifle", "Hotshot Carbine", "Blackbeard's Cannon", "Platinum Grenadier", "Particle Beam Rifle", "Sonic Trumpeteer", "Vainglory", "Wyrmbane Cannon", "Mini Buster", "Tesla Prototype", "Pistil Pistol", "Acidifier-X", "Royal Handcannon", "Particle Thrower", "Divine Eliminator", "Ivory Arsenal", "Solaryn Trifuser", "Water Gun", "Photon Phaser"],
+          "Crossbows": ["Light Crossbow", "Hand Crossbow", "Arbalest", "Cluckthrower", "Heavy Crossbow", "Hunter's Crossbow", "Primitech Slingshot", "Scorpio", "Double Crossbow", "Dra-Ko-Nu", "Chu-Ko-Nu", "Triple Crossbow", "Nightwing Caster", "Super Repeater", "Titan Crossbow", "Opulent Crossbow", "Leviathan", "Baross' Backup", "Godslayer Arbalest", "Somnus Boltcaster", "Primarosa", "Ironclad Grapple", "The Watcher", "Platinum Crossbow", "Dinosaur Hunter", "Seventh Wonder", "Soulflame Thrower", "Supernova Launcher"],
+          "Instruments": ["Air Guitar", "Triangle", "Hunting Horn", "Woodland Lute", "Jack-o'-Bongo", "Melancholyr", "Ocarina of Rime", "Party Drums", "Snake Charmer", "Portable Gong", "Percussive Clam", "Strings of Misery", "Lyre of Desire", "Molten Rockstar", "Electro-Keytar", "Otherworldly Chime", "Rockin' Doubleneck", "Platinum Bell", "Elysium Skylophone", "Cosmic Trumpet", "Equine Liuqin", "Frogsong Gong", "Wendigo Drone", "MorphRanger Flute", "Drum of Everwar", "Alien Bell-Beacon", "Nihil Lyre"],
+          "Dual Wields": ["Twin Khopesh", "Tonfas", "The Murder Two", "Magnet Mallets", "Roland's Own", "Radiant & Midnight", "Double Holohammers", "Jagged Duo", "Silken Assailants", "Kamaitachi Reflection", "Slice & Dice", "Crystal Destroyers", "Platinum Pair", "Elysium Reavers", "Twin Terroreyes", "Crushtacean Pincers", "Titan Admiral's Arms", "Nook & Cranny", "Feasters of Unlight", "Slaughter & Malice", "Dying Stars"],
+          "Catalysts": ["Natural Toxifier", "Sandstorm Catalyst", "Gaze of Horus", "Chronomantic Stasis", "Orb of Dark Might", "Confetti Harmonizer", "Saltwater Spray", "Beakstorm Ball", "Sealed Eruption", "Caged Nothingness", "Divine Coalescence", "Monster Catcher", "Platinum Orb", "Darkensmog", "Orb of Everhunger", "Aperture Catalyst", "Universe XVI"],
+          "Scythes": ["Robust Extinctor", "Graceful Equity", "Bone Contraption", "Ripley's Scythe", "Faustian Bargain", "Frostlethal", "Scythingale", "Slim Reaper", "Impish Sicklescythe", "Void Accomplice", "Art of Regicide", "Jade Faucheur", "Stallion Scythe", "Esper Intemporal"]
         }
       },
       {
         id: "armor", label: "Armor", icon: "⬡", description: "Keep tabs on your protective gear",
         groups: {
-          "Headwear": ["Leather Cap", "Iron Helm", "Wizard Hat", "Crown"],
-          "Body Armor": ["Leather Armor", "Chainmail", "Plate Armor", "Robe"],
-          "Gloves": ["Leather Gloves", "Iron Gauntlets", "Silk Gloves"],
-          "Footwear": ["Leather Boots", "Iron Greaves", "Traveling Shoes"],
-          "Shields": ["Wooden Shield", "Tower Shield", "Kite Shield", "Buckler"],
-          "Cloaks": ["Traveler's Cloak", "Mage's Mantle", "Royal Cape"]
+          "Heavy Armor": ["Breastplate", "Iron Mail", "Scale Armor", "Hauberk", "Centurion Armor", "Ceremonial Breastplate", "Knight Breastplate", "Hive Guard Plate", "Thorn Baron Armor", "Paladin Plate", "Warlord Plate", "Kyoshi Warrior Armor", "Brinewater Do", "Samurai Do", "Santa's Guard Plate", "Landsknecht Plate", "General Plate", "Argon's Armor", "Star-Spangled Plate", "Gaia Enforcer", "Berserker Armor", "Milesian Mail", "Opulent Breastplate", "Amber Citadel", "Juggernaut Fortress", "Sandstrider Armor", "Fire Nation Armor", "Canid Plate", "Celesteel Plate", "Lost Warrior's Plate", "Tyrant Plate Armor", "Oni Rōnin Armor", "Vermilion Guard Plate", "Xzyurnip Carapace", "CM-73 Armor Frame", "Titan Plate Armor", "Magmacore Plate", "Balefire Armor", "Armor of Invincibility", "Fimbulwinter Plate", "Platinum Full Plate", "Cursed King's Plate", "Cobalt Plate Armor", "Stone Jaguar Armor", "Xenotype Exoskel", "BIT.Runner Armor", "Drakalos Armor", "Teddy Bear Body", "Behemoth Armor", "MorphRanger Suit", "General Brigandine", "Forgotten Graveplate", "Darkmatter Frame"],
+          "Light Armor": ["Leather Armor", "Gambeson", "Doublet", "Blizzard Armor", "Studded Armor", "Sky Pirate Outfit", "Mundra's Tabard", "Hide Armor", "Solaryn Worker Wear", "Pumpkin Armor", "Glade Guard Armor", "Savage Garb", "Golden Fleece", "Nightwing Mantle", "Ninja Garb", "Jester Outfit", "Sokka's Outfit", "Windrunner Armor", "Polonia's Coat", "Royal Attire", "Smith Attire", "Drakeskin Armor", "Cloudwalker Armor", "Swan's Garment", "Corsair Mantle", "Cat Burglar Outfit", "Barkback's Armor", "Opulent Armor", "Everdusk Lord Attire", "Desperado Outfit", "Stylish Poncho", "Shroud of the Lost", "Dawn Thief Uniform", "Leathermaster's Apron", "Wayfinder's Outfit", "Garbs of Morpheus", "Wildhunt Leathers", "Serpent Vestment", "Lacrosse Set", "Titan Admiral Coat", "Soothsayer's Garbs", "Ghostbusters Suit", "Kintsugi Armor", "Platinum Gambeson", "Princely Attire", "Sia's Fancy Outfit", "Chrysalid Silks", "Pearlescent Armor", "Space Pirate Jacket", "Horseman Armor", "Clovered Gambeson", "Voyager Biosuit"],
+          "Clothes": ["Shirt", "Black Robe", "Druid's Robe", "Disciple's Robe", "Tailor's Mantle", "Explorer's Outfit", "Scholar's Tunic", "Waterproof Lilyrobe", "Wizard Attire", "Vestal Raiments", "Witch's Outfit", "Void Enrobed", "Aang's Robe", "Midnight Apparel", "Blood Monarch Outfit", "Luxurious Attire", "Cupid's Robes", "Shaman Vestment", "Valet Uniform", "Desert Threads", "Ostara Vest", "Astravestimenta", "Elemental Supremacy", "Republic Garments", "Archmage Raiments", "Archwizard Attire", "Tiger Emperor's Robe", "Moonlight Kimono", "Djinn Robes", "Ice Queen's Silks", "Garb of the Primordial", "Opulent Vestment", "Soulbinder Regalia", "Exarch Robes", "Starlight Raiments", "Gothita Frock Coat", "Business Suit", "Voidminster Habit", "Fey Haute Couture", "Wave Abbot Gi", "Chronomancer's Robes", "Archdruid Tunic", "Phoenix Feathers", "Pyromancer's Robe", "Platinum Robe", "Malady's Robe", "Earthen Membrane", "Deepsea Mageskin", "Robes of the Underking", "Reaper's Robes", "Lethal Petal Robe", "Worldshaper Robe"],
+          "Helmet": ["Sturdy Cap", "Warrior Helmet", "Horned Helm", "Raider Helm", "Rex Chomper", "Eagle Helm", "Brinewater Helm", "Knight Heaume", "Crown of Tyranny", "Fire Nation Helm", "Kodiak Helmet", "Paladin Helm", "Titan Helm", "Sandcastle Protector", "Gladiator Helm", "Samurai Kabuto", "Dragon Skull", "Warlord Helmet", "Crusader Helmet", "General Heaume", "Centurion Helmet", "Fimbulwinter Dome", "Berserker Helmet", "MorphRanger Helm", "Opulent Heaume", "Gobble Lord Helm", "Juggernaut Furnace", "Xenotype Visage", "Cupid's Heaume", "Canid Helmet", "Celesteel Heaume", "Hades' Soulflame", "Thorn Baron Helm", "Onyx King Helm", "Vermilion Guard Helm", "Creature's Chitin", "Platinum Helm", "CM-73 Visor", "Taishōgun Kabuto", "Balefire Gaze", "Argon's Helm", "Hercules Horn", "Mundra's Skull", "Heaume of Apotheosis", "Cobalt Commander", "Stone Jaguar Head", "BIT.Runner Visor", "Cursed King's Helm", "Teddy Bear Head", "Behemoth Skull", "Umra's Helm", "Pearlescent Helmet", "Heaume of the Mightiest", "Atlantean Deepdiver", "Darkmatter Cortex"],
+          "Rogue Hat": ["Canopy Cap", "Leather Cap", "Brimmed Hat", "Feathered Hat", "Tricorn", "Pharaoh's Nemes", "Santa's Elf Hat", "Silk Hood", "Stahl's Turban", "Kintsugi Beak", "Lovely Hat", "Pirate Hat", "Jester's Hat", "Harvester's Hood", "Nomad Veil", "Night Cowl", "Titan Admiral Hat", "Musketeer Hat", "Blue Spirit Mask", "Windrunner Hat", "Lone Wolf Cowl", "Grand Tyrolean", "Storm Dragon Face", "Drakeskin Face", "Cardboard Kabuto", "Republic Coiffe", "Corsair Tricorn", "Opulent Sallet", "Cat Burglar Hood", "Rogue Sombrero", "Abyssal Hood", "Everdusk Cowl", "Kitsune Spirit Guise", "Dragonseeker Goggles", "Bunbun Masquerade", "Dawn Thief Cowl", "Hazmat Breather", "Platinum Beret", "Wereboar's Hood", "Hooded Iggaak", "Wildhunt Skull", "Ghastly Cowl", "Lacrosse Helm", "Wrapped Whispers", "Soothsayer's Sight", "Facechanger", "Ecto-Goggles", "Princely Turban", "Scavenger's Goggles", "Cherubim Visage", "Chrysalid Facade", "Space Pirate Helmet", "Mothman Cowl", "Hermes' Hat", "Voyager Neovisor"],
+          "Magician Hat": ["Stitched Cone", "Black Cowl", "Apprentice Tiara", "Druid Laurels", "Bronze Circlet", "Ostara Hat", "Hat of the Four Winds", "Wizard Hat", "Soulhost Hat", "Owl Cowl", "Waterproof Lilycap", "Witch Hat", "Ivory Queen Crown", "Summoner Hat", "Tactician Hat", "Hi-Cardio Bandana", "Luxurious Headdress", "Shaman Hat", "Spellward Hat", "Raven Beak", "Astral Hat", "Snake Counselor", "Night Crown", "Opal Diadem", "Ice Queen's Summer Hat", "Elegant Top Hat", "Djinn Veil", "Empress Hairpins", "Phoenix Crest", "Opulent Headdress", "Sakura Eboshi", "Exarch Mitre", "Magician's Hat", "Teeny Top Hat", "Tiara of Tides", "Elysium Halo", "Voidminster Hat", "Lilu's Secret Hat", "Frostfire Catalyst", "Angler's Veil", "Platinum Winter Hat", "Archdruid's Authority", "Dark Wizard Hat", "Phoenix Cowl", "Hallowitch Hat", "Pyroclastic Crown", "Deepsea Kasa", "All-Knowing Cone", "Thinkin' Cap", "Worldshaper Hood"],
+          "Masks": ["Autumnal Mask", "Stern Sentinel", "Mask of Glass", "Sightless Seer", "Gleeful Oni Mask", "Facade of Glib Lies", "Forgewraith", "Kitsune's Mad Eyes", "Gaze of the Godless", "Tricera Face", "Visage Unto Infinity", "Fairlyn's Soulsight"],
+          "Gauntlets": ["Iron Armguards", "Plated Gauntlets", "Warrior Gauntlets", "CM-73 Manipulators", "Pumpkin Gauntlets", "Demi Gauntlets", "Hands of the Fifth", "Teddy Bear Paws", "Santa's Guard Gauntlets", "Knight Gauntlets", "Landsknecht Gauntlets", "Sungrasp Gauntlets", "Paladin Gauntlets", "Sandstrider Gauntlets", "Fruity Gauntlets", "Republic Gauntlets", "Samurai Kote", "Hands of the Avatar", "General Gauntlets", "Lost Warrior's Gauntlets", "Luxurious Gauntlets", "Berserker Gauntlets", "Gauntlets of Fortune", "Winter's Touch", "Juggernaut Grip", "Huscarl Gauntlets", "Vanguard Gauntlets", "Gaia's Hold", "Celesteel Gauntlets", "Tyrant Fists", "Opulent Dracofists", "Goon's Facesmackers", "Vermilion Guard Might", "Dragonfang Fists", "Platinum Gauntlets", "Power Gauntlet", "Balefire Gauntlets", "Titan Gauntlets", "Mighty Mint Mitts", "Chitinous Claws", "Eternity Gauntlets", "Cobalt Gauntlets", "Stone Jaguar Gauntlets", "Xenotype Forelimbs", "Cursed King's Might", "Pneumatic Gauntlets", "Behemoth Claws", "MorphRanger Gauntlets", "Xzyurnip Foragers", "Darkmatter Shells"],
+          "Gloves": ["Leather Gloves", "Bracers", "Patchleather Bracers", "Swift Mitts", "Thief's Gloves", "Regal Bangles", "Studded Gloves", "Sia's Gloves", "Ostara Gloves", "Elven Vambraces", "Black Wyrm Claws", "Starlight Fingers", "Savage Claws", "Gothita Glovelettes", "Cat Burglar Claws", "Ninja Gloves", "Lethal Petal Cuffs", "Hands of Sleight", "Sakura Cuffs", "Windrunner Gloves", "Werewolf Claws", "Boatswain's Glove", "Mountain Man Mitts", "Drakeskin Gloves", "Opulent Grasp", "Yami's Gloves", "Fortunate Gloves", "Corsair Gloves", "Nightwing Vambraces", "Raptor Wings", "Everdusk Gloves", "Gants d'Artagnan", "Gloves of Rhythm", "Swindler's Fingers", "Dawn Thief's Touch", "Padded Mittens", "Pure Heart Gloves", "Camper's Compass", "Wildhunt Gloves", "Betrayer's Hands", "Frostfire Weavers", "Platinum Gloves", "Lacrosse Gloves", "Soothsayer's Hands", "Hallowitch Gloves", "Titan Admiral Gloves", "Chrysalid Gloves", "Tombreavers", "Revenant Claws", "Hands of Purpose", "Voyager Dexteroses"],
+          "Heavy Footwear": ["Shin Guards", "Long Boots", "Hero's Boots", "Iron Greaves", "Plated Squeakers", "Reinforced Greaves", "Warlord Boots", "Cindersole", "Knight Sollerets", "Ashkickers", "Canid Paws", "Paladin Boots", "Xenotype Walkers", "Topaz Greaves", "Samurai Haidate", "CM-73 Jetboots", "General Greaves", "Lost Warrior's Greaves", "Vanguard Greaves", "Luxurious Boots", "Berserker Stompers", "Greaves of the Fifth", "Bunbun Booties", "Juggernaut Greaves", "Santa's Guard Boots", "Star-Spangled Greaves", "Celesteel Boots", "Rex Stompers", "Opulent Greaves", "Fruity Booties", "Boots of Zeal", "Vermilion Guard Greaves", "MorphRanger Boots", "Crystal Sollerets", "Titan Boots", "Balefire Greaves", "Rock Stompers", "Fimbulwinter Boots", "Magmacore Greaves", "Tyrant's Wake", "Cobalt Greaves", "Stone Jaguar Greaves", "Platinum Greaves", "Krampus Hooves", "Teddy Bear Feet", "Behemoth Feet", "Death Battleboots", "Xzyurnip Tentalons", "Darkmatter Gliders"],
+          "Light Footwear": ["Leather Boots", "Trailblazers", "Flip-Flops", "Legionnaire Sandals", "Soft Shoes", "Perennial Sandals", "Thief's Shoes", "Lilu's Shoes", "Moonlight Zōri", "Elven Shoes", "Compact Snowshoes", "Sultan Steps", "Sakura Tabi", "Savage Stride", "Cardboard Clogs", "Hallowitch Shoes", "Nightwing Shoes", "Ninja Tabi", "Lacrosse Cleats", "Birdrunners", "Alpine Stride", "Windrunner Boots", "Shoes of Style", "Plaguewalkers", "Drakeskin Boots", "Lethal Petal Boots", "Giant's Boots", "Cloudwalker Steps", "Corsair Boots", "Eclipsed Pair", "Opulent Footwraps", "Raptor Talons", "Everdusk Boots", "Fairy Sandals", "Hunter Moccasins", "Desperado Spurs", "Dawn Thief's Path", "Voidwalkers", "Hermes Sandals", "Deluxe Flip-Flops", "Platinum Shoes", "Wildhunt Sandals", "Steel-Studded Boots", "Werewolf Feet", "Hi-Cardio Shoes", "Soothsayer's Boots", "Phoenix Talons", "Slathered Slippers", "Titan Admiral Boots", "Sia's Sandals", "Fleetfoot Travelers", "Chrysalid Boots", "Gemmed Footpaws", "Voyager Stabilizers"]
         }
       },
       {
-        id: "misc", label: "Miscellaneous", icon: "✧", description: "Accessories and useful shop goods",
+        id: "misc", label: "Accessories", icon: "✧", description: "Accessories and useful shop goods",
         groups: {
-          "Accessories": ["Amulet", "Ring", "Bracelet", "Lucky Charm"],
-          "Trinkets": ["Pocket Watch", "Sundial", "Spyglass", "Compass"],
-          "Consumables": ["Health Potion", "Mana Potion", "Elixir", "Antidote"],
-          "Components": ["Leather", "Iron Ingot", "Wooden Plank", "Fabric"]
-        }
-      },
-      {
-        id: "crystals", label: "Crystals", icon: "◇", description: "Record the crystals in your collection",
-        groups: {
-          "Elemental": ["Fire Crystal", "Ice Crystal", "Wind Crystal", "Earth Crystal"],
-          "Arcane": ["Arcane Crystal", "Astral Crystal", "Void Crystal"],
-          "Precious": ["Ruby Crystal", "Sapphire Crystal", "Emerald Crystal", "Diamond Crystal"]
+          "Herbal Medicine": ["Mintyleaf Herb", "Sweet Grass", "Magical Mistletoe", "Moon Powder", "Garlic String", "Venerable Oats", "Healing Salve", "Flint Corn Bundle", "Bountiful Harvest", "Silver Thistle", "Lil' Cactus", "Fragrant Bouquet", "Bloodvine", "Blooming Wildwood", "Shrumyurnip Bundle", "Unwilting Rose", "Mandragoroot", "Cinderlake Chompers", "Fines Herbes", "Mistpeak Bloom", "Wolf's Bane", "Luxurious Panacea", "Luckiest Clover", "Yggdrasil Branch", "Chrysanthemultitude", "Wild Oak Rose", "Wyrmblood Ointment", "Super Snack Pack", "Seltzer Surprise", "Bleakspire Roots", "Florae Daemonica", "Premium Brand Jam", "Opulent Decoction", "Sakura Infusion", "Philosopher's Stone", "Crystal Dew", "Sandman's Pouch", "Slide Grease", "Voidbloom Roots", "Lone Flowerpot", "Sumptuous Roses", "Platinum Moss", "Eternal Bonsai", "Magmatic Kelp", "Blooms Between", "Twig of Two Fates", "Sandwurm Residue", "Pencil Blossom", "Enchanted Rose", "Nebulose Sporecaps"],
+          "Potion": ["Warm Tea", "Healing Potion", "Science Project", "Magic Potion", "Vial of Slime", "Elegant Tea Set", "XL Healing Potion", "Old Salt's Brew", "Donovan's Experiment", "Titan Potion", "XL Magic Potion", "Stardust Sample", "Zesty Granita", "Safety Glue", "Phoenix Tonic", "Canopic Jar", "Fizzy Guzzle Bottle", "Bottled Mirth", "Potion of Renewal", "Elixir of the Wyrm", "Special Sazonado", "Naya's Special", "Gourd Elixir", "Purple Bomb", "Icey Slushie", "Oak Essence", "Tangy Decoction", "Soulfire Extract", "Ninja Smoke Bomb", "Sip o' the Sea", "Opulent Elixir", "Midnight Oil", "Gaia Tonic", "Nectar Pitcher", "Aurora Springwater", "Distilled Nebula", "Maple Holy Grail", "Supreme Sunscreen", "Quintessence Purity", "Mundra's Remedy", "Ambrosia", "Fragrant Moisturizer", "Billionaire Brew", "Satchel of Essentials", "Conqueror's Blood", "Grandma's Teapot", "Platinum Tankard", "Divine Contained", "Protein Shake", "Tincture of Finality", "Elemental Conflux", "Bubbling Cauldron", "Ancient Waters", "Primal Fire", "Kappa Cup", "Mixture of Resentment", "Microcosmos Infusion"],
+          "Spell": ["Scroll of Cleansing", "Scroll of Sparks", "Scroll of Armor", "Scroll of Storms", "Correspondence", "Song of Valor", "Jumanji Map", "Tome of Knowledge", "Tome of the Night", "Monster Manual", "Bound Lesser Demon", "Dark Oath", "Spells Vol III", "Naughty or Nice List", "Tome of Secrets", "Tale of the Unicorn", "Interstellar Destination", "Firework Bundle", "Bagua Board", "Grimar's Collection", "Rolled Up Leather", "Scroll of Fortune", "Tarot Deck", "Binder of Memories", "Luxurious Tablet", "Imperial Decree", "Grimoire Aeternum", "Curious Abacus", "Druidic Grimoire", "Curse of the Night", "Prayer Book", "Ancestral Atlas", "Tome of All-Knowledge", "Tiger Emperor's Edict", "Sealed Declaration", "Phoenix Litany", "Celestial Choir", "Opulent Incantation", "Love Declaration", "Lost Star Chart", "Pharaoh's Pact", "The Bound Beast", "Darkness Millennium", "Tales of Yule", "Platinum Secret Map", "Sealed Hurricane", "Pandora's Box", "Lilu's Starfall", "Chronomancer's Timetable", "Seal of Gaia", "Chapter Cauchemar", "Ghost Trap", "Mundra's Decree", "Tribal Scribbles", "Pearlescent Missive", "Tome of Souls Lost", "Precursor's Ultimatum", "Offworld Plaque"],
+          "Shield": ["Wooden Shield", "Heavy Buckler", "Oaken Shield", "Aurum Ward", "Iron Shield", "Ol' Grogwood", "Champion Vigil", "Imperial Scutum", "Teardrop Shield", "Gaia Aegis", "Raider Buckler", "Mythril Aspis", "Neku Shield", "Vanguard Buckler", "Wyrmguard", "Spell Reflector", "Painted Palette", "Goreboar Targe", "Ancestor Totem", "Luxurious Aegis", "Bunbun Buckler", "Milesian Shield", "Prometheon", "Angelic Pavise", "Audit Protector", "Tricera Targe", "Emperor Wyrmguard", "Goldmane Guard", "Solaryn Panel", "Crystalice Targe", "Honeycomb Defender", "Bearded Paragon", "Elongo Shield", "Bastion of Dawn", "Opulent Buckler", "Titan Shield", "Abyssal Artifact", "Dragon Sacred Gem", "CM-73 Shield", "Mundra's Aegis", "Radical Waverider", "Chloroshield", "Argon's Shield", "Pizza Pavise", "Cursed King's Aegis", "Xolimnul's Fortress", "Hell's Gate", "Cardboard Guard", "Collector's Piece", "Platinum Ward", "Seraphim Gaze", "Radiance in Darkness", "Bonaventura's Stern", "Crystalline Aegis", "Wall of Pain", "Ultima Deflector"],
+          "Ring": ["Iron Ring", "Alloy Loop", "Emerald Ring", "Ruby Ring", "Ring of Passion", "Silver Band", "Fortune Enhancer", "Claud's Will", "Ring of Rhythm", "Noble Ring", "Sapphire Ring", "Qian Loop", "Ring of Liberty", "Knight Signet", "Twin Coiled Ring", "Ring of the Chosen", "Soulstone Ring", "Batrachite Stone", "Survival Strap", "Ring of Vampire Kin", "Brimstone Coil", "Luxurious Signet", "Valedictorian Ring", "Dawnflower Ring", "Fairfolk Band", "Bunbun Band", "Blizzard Ring", "Northwind Gem", "Borealis", "Ring of New Beginnings", "Crunchy Bracelet", "Rubicon Prison", "Opulent Signet", "Maple Ration Mini", "Ogun's Onyx Ring", "Crystalice Loop", "Pearlescent Perfection", "Sacred Scarab", "Platinum Rings", "Jade Lotus Loop", "Mark of Ouroboros", "Serene Tide", "Greenlight Ring", "Neptune's Domain", "Pocket Dimension", "Ring of Midas", "Unbroken Signet", "Ring of Many Colors", "Bloodstone Claw", "Beastman's Band", "Briar Kiss", "Slipstream Assistant"],
+          "Amulet": ["Memento", "Jade Pendant", "Mundra's Amulet", "Iron Bond", "Medal of Honor", "Eclipse Amulet", "Sun Pendant", "P.K.E. Meter", "Luxurious Charm", "Lucky Medallion", "Noble Chain", "Trinket of the Fifth", "Convenient Pendant", "Holy Symbol", "Prayer Beads", "The Dreamcatcher", "Magical Timepiece", "Titanium Torc", "Chronomancer's Timekeeper", "Archivist Glasses", "Dragonsoul Pendant", "Magatama Necklace", "P.E.T. Portable", "Ursa Totem", "Stygian Phylactery", "Amulet of Midas", "VIP Talisman", "Freyja's Talisman", "Alimyriad", "Fellgrove Talisman", "Gyatso's Amulet", "Forlorn Acorn", "Monsoon Heart", "Brísingamen", "Fairy Wreath", "Eternal Hourglass", "Gamepad Mini", "Opulent Carcanet", "Titania's Keepsake", "Charlatan's Amulet", "Platinum Insignia", "Bleakspire Charm", "Titania's Timepiece", "Torc of Peace", "Star of the Show", "Gold Medal", "Might of the Earth", "Titania's Heart", "The Quadforce", "Elephant Amulet", "Pure Heart Barrette", "Zephyr's Dampener", "Malady's Memento", "Trophy of Fangs", "Sagittarius Emblem", "Fell Spectator", "Universal Translator"],
+          "Cloak": ["Adventurer Cape", "Administrator Cloak", "Druid Cloak", "Vampire Wings", "Imperial Cape", "Elven Cloak", "Beast King's Cloak", "Tyrant's Cloak", "Dragonlord Crest", "Archbishop Mantle", "Woven Lilycloak", "Opulent Cloak", "Voidcloth From Beyond", "Fairy Wings", "Sakura Cloak", "Herald's Mantle", "Banner of Nilea", "Dragon Emperor's Cloak", "Coastal Towel", "Cloak Everflowing", "Donovan's Cloak", "Giant Moth Wings", "Elysium Mantle", "Budget Cloak", "Platinum Cloak", "Sia's Royal Mantle", "Lord of the Wildwoods", "Shroud of the Underking", "Space Pirate Cape", "Mantle of Splendor", "Mantled Galaxica"],
+          "Familiar": ["Troublin", "Yeti", "Toadwitch", "Mushgoon", "Kirin", "Anubis", "Cyclops", "Tyrant", "Mermaid", "Opulent Golem", "Harpy", "Crushtacean", "Voidling", "Platinum Golem", "Avatar", "Dancing Lion", "Rex", "Cyberdragon X", "Xzyurnip"],
+          "Aurasong": ["Gleaming Aura", "Aura of Rains", "Aura of Quakes", "Aura of Growth", "Aura of Sands", "Aura of Flames", "Aura of Malice", "Aura of Sparks", "Aura of Winds", "Fate of Jumanji", "Aura of Love", "Aura of Power", "Aura of Wonder", "Prismatic Aura", "Aura of Victory", "Aura of Storms", "A.U.R.A. Assistant", "Platinum Aura", "Aura of Inspiration", "Aura of Transmutation", "Aura of Learning", "Aura Reactor"],
+          "Quiver": ["Swamp Knapsack", "Wastelander's Quiver", "Pharaoh's Arsenal", "Arrows of Ruin", "Knightly Quiver", "Quiver of Shoals", "Bleakspire Bundle", "Volcanic Pocket", "Elsewhere Arrows", "Santa's Present Bag", "Quiver of the Avatar", "Platinum Quiver", "Biting Bolts", "Rex Backpack", "Pearlescent Quiver", "Master-Fletched Arrows", "Zeus' Thunderbolts", "Baryon Battlebolts"],
+          "Idol": ["Primitive Idol", "Portable Totem Pole", "Guardian Effigy", "Timeworn Pillar", "Ghostly Mockery", "Idol from the Deep", "Shattered Totem", "Harpy Totem", "Ominous Pumpkin", "Obsidian Devourer", "Pure Heart Receptacle", "Tower of Void", "Avatar Core", "Avatar of Magic", "Jaguar Statuette", "Platinum Ancestor", "Ancient Statuette", "Pearlescent Idol", "Feline of Fortune", "Envoy of the Eternitree"],
+          "Meal": ["Bacon and Eggs", "CosmOs Cereals", "Gua Bao", "Pepper Dolma", "Zongzi Snack", "Shepherd's Pie", "Sugar Shack Special", "Poutine", "King Crab Appetizer", "Power-Up Pie", "Margherita Pizza", "Cheeseburger", "Seven Oysters", "Tournedos Rossini", "Creamy Scallops", "Ahi Poke Bowl", "Rime & Dine", "Holiday Ham", "Sushi", "Humble Dolma", "Packed Takeout", "Super Spicy Curry", "Horrorbowl", "Köttbullar", "Veggie Kebabs", "Steamed Sea Bass", "Horse Forage", "Deluxe Ramen", "Opulent Tamales", "Huli-Huli Chicken", "Teatime Snack", "Crispy Roast Duck", "Very Hot Pot", "Pot of Paella", "Family Stew", "Troublin Bento", "Jambon du Donjon", "Mirza Ghasemi", "Platinum Steak Dinner", "Royal Feast", "Ruler's Feast", "Dino Nuggies", "Solaryn Hot Pot", "Vegan Glorb", "Glorb en Sauce"],
+          "Dessert": ["Cookie Plate", "Shaved Ice", "Taiyaki", "Chocolate Box", "Cheesecake", "Prickly Ice Cream", "Macaron Set", "Strawberry Mochi", "Matcha Swiss Roll", "Pineapple Cake", "Tuxedo Cake", "Glazed Mirror Cake", "Opulent Churros", "Coconut Cream Cake", "Halo-Halo", "Eversweet Cornucopia", "Summer S'mores", "Ultimate Fruit Salad", "Starberry Pie", "Platinum Strudel", "Princely Baklava", "Krampus Cookies", "Obsidian Lava Cake", "Chocodragon Summit", "The Bananaventura", "Poisoned Apple Pie", "Glörkberry Parfait"]
         }
       },
       {
         id: "stones", label: "Stones", icon: "⬟", description: "Track stones and precious gems",
         groups: {
-          "Gems": ["Ruby", "Sapphire", "Emerald", "Diamond", "Amethyst"],
-          "Crafting Stones": ["Granite", "Marble", "Obsidian", "Limestone"],
-          "Enhancement": ["Flawed Stone", "Polished Stone", "Runestone", "Moonstone"]
+          "Runestone": ["Chipped Runestone", "Flawed Runestone", "Chiseled Runestone", "Perfect Runestone", "Supreme Runestone"],
+          "Moonstone": ["Lesser Moonstone", "Superior Moonstone", "Greater Moonstone", "Perfect Moonstone", "Supreme Moonstone"]
+        }
+      },
+      {
+        id: "crystals", label: "Enchantments", icon: "◇", description: "Record the enchantments in your collection",
+        groups: {
+          "Fire": ["Ember Element", "Flame Element", "Blaze Element", "Inferno Element", "Blistering Element"],
+          "Water": ["Bubble Element", "Tide Element", "Flood Element", "Torrent Element", "Maelstrom Element"],
+          "Earth": ["Nature Element", "Wild Element", "Primal Element", "Primeval Element", "Gaia Element"],
+          "Air": ["Breeze Element", "Gale Element", "Tempest Element", "Hurricane Element", "Tornado Element"],
+          "Light": ["Light Element", "Holy Element", "Sacred Element", "Divine Element", "Apotheosis Element"],
+          "Dark": ["Corrupted Element", "Unholy Element", "Nightmare Element", "Abyssal Element", "Oblivion Element"],
+          "Gold": ["Luxurious Element", "Opulent Element", "Platinum Element"],
+          "Spirit": ["Goose Spirit", "Bunny Spirit", "Cat Spirit", "Viper Spirit", "Eagle Spirit", "Ox Spirit", "Wolf Spirit", "Ram Spirit", "Fresh Spirit", "Xolotl Spirit", "Squirrel Spirit", "Hippo Spirit", "Horse Spirit", "Lizard Spirit", "Armadillo Spirit", "Owl Spirit", "Rhino Spirit", "Tiger Spirit", "Mundra's Spirit", "Dinosaur Spirit", "Mammoth Spirit", "Bear Spirit", "Lion Spirit", "Walrus Spirit", "Shark Spirit", "Quetzalcoatl Spirit", "Kirin Spirit", "Krampus Spirit", "Christmas Spirit", "Kraken Spirit", "Chimera Spirit", "Carbuncle Spirit", "Tarrasque Spirit", "Hydra Spirit", "Phoenix Spirit", "Spirit Spirit", "Scholar Spirit", "Ancestor Spirit", "Titan Spirit", "Griffin Spirit", "Leviathan Spirit", "Bahamut Spirit", "Ouroboros Spirit", "Behemoth Spirit", "Tomb-Bound Spirit"]
         }
       }
     ];
 
     const storageKey = "shop-titans-tracker-v1";
+    const itemLevelOverrides = {
+      "weapons:Arboreal Blade": 3,
+      "weapons:Zweihander": 3,
+      "weapons:Cutlass": 4,
+      "weapons:Imbued Blade": 4,
+      "weapons:Espada": 5,
+      "weapons:Hero's Sword": 5,
+      "weapons:Chocolicious Blade": 5,
+      "weapons:Katana": 6,
+      "weapons:Serrated Cinquedea": 6,
+      "weapons:Ruler of Rulers": 6,
+      "weapons:Battle Dadao": 6,
+      "weapons:Regal Blade": 7,
+      "weapons:Chronos Runeblade": 7,
+      "weapons:Bitterblack Blade": 7,
+      "weapons:Hackrazor Edge": 7,
+      "weapons:Celesteel Blade": 8,
+      "weapons:Damocles": 8,
+      "weapons:Luxurious Macuahuitl": 8,
+      "weapons:Crystalline Rapier": 8,
+      "weapons:Mythril Edge": 9,
+      "weapons:Seafarer Blade": 9,
+      "weapons:Gentleman's Blade": 9,
+      "weapons:Oversized Cleaver": 10,
+      "weapons:Caladbolg": 10,
+      "weapons:Dragon Dao": 10,
+      "weapons:Tiger Blade": 10,
+      "weapons:Vorpal Sword": 11,
+      "weapons:Elegant Rapier": 11,
+      "weapons:Tsukuyomi": 11,
+      "weapons:First Class Cutlass": 11,
+      "weapons:Excalibur": 12,
+      "weapons:Titan Sword": 12,
+      "weapons:Opulent Brand": 12,
+      "weapons:Épée d'Artagnan": 12,
+      "weapons:Thorn of Scorn": 12,
+      "weapons:Djinn Pyre": 13,
+      "weapons:Plasma Saber": 13,
+      "weapons:T-Rex Buster": 13,
+      "weapons:Zeus Thunderblade": 13,
+      "weapons:Durandal": 14,
+      "weapons:Platinum Greatsword": 14,
+      "weapons:Materia Blade": 14,
+      "weapons:Twin Fangs": 14,
+      "weapons:Kiku-Ichimonji": 14,
+      "weapons:Siren's Song": 15,
+      "weapons:Succubus Martyr": 15,
+      "weapons:Sword of the Sightless": 15,
+      "weapons:Twice Cursed": 15,
+      "weapons:Plutonium Blade": 16,
+      "weapons:Wolfbane Scissors": 16,
+      "weapons:Unearthed Blade": 16,
+      "weapons:Eclipsed Hookblade": 16,
+      "weapons:Grim & Grin": 16,
+      "weapons:Axe of Sept": 16,
+      "weapons:Synthetic Armament": 16,
+      "weapons:Sundera Cataclys": 15,
+      "weapons:Scrap Chak-a-Chop": 15,
+      "weapons:Bogbound Terror": 15,
+      "weapons:Tenoch Tyrant": 15,
+      "weapons:Judgment Forgotten": 14,
+      "weapons:Judgment": 14,
+      "weapons:Axe of Wroth": 14,
+      "weapons:Axe of Froth": 14,
+      "weapons:Nilean Dawn": 13,
+      "weapons:Platinum War Axe": 13,
+      "weapons:Moltin' Crabcracker": 13,
+      "weapons:Edge Eternal": 13,
+      "weapons:Apex Goraxe": 12,
+      "weapons:Lover's Quarrel": 12,
+      "weapons:Onyx King Axe": 12,
+      "weapons:Crescent of Conquest": 12,
+      "weapons:Archfiend Dominion": 11,
+      "weapons:Jötunnbane": 11,
+      "weapons:Shroom Doom": 11,
+      "weapons:Beeswaxe": 11,
+      "weapons:Manticore Slayer": 11,
+      "weapons:Kodiak Kleaver": 10,
+      "weapons:Opulent Grandaxe": 10,
+      "weapons:Terra Tyrannis": 10,
+      "weapons:Eclipsis": 10,
+      "weapons:Copper Bite": 9,
+      "weapons:Axe of The Fifth": 9,
+      "weapons:Purgatory": 9,
+      "weapons:Executioner": 9,
+      "weapons:Pickaxe of Greed": 8,
+      "weapons:Qian Chopper": 8,
+      "weapons:Raider Axe": 8,
+      "weapons:Krooked Handaxe": 7,
+      "weapons:Stonesplitter": 7,
+      "weapons:Dwarven Greataxe": 7,
+      "weapons:Mesmerite Chopper": 6,
+      "weapons:Raptor Reaper": 6,
+      "weapons:Battleaxe": 6,
+      "weapons:Cold Iron Axe": 5,
+      "weapons:Companion Axe": 5,
+      "weapons:Tomahawk": 5,
+      "weapons:Dismantler's Pickaxe": 4,
+      "weapons:Molten Voulge": 4,
+      "weapons:Bardiche": 4,
+      "weapons:Explorer's Axe": 3,
+      "weapons:Iron Chopper": 3,
+      "weapons:Hatchet": 2,
+      "weapons:Wood Axe": 1,
+      "weapons:Ice Pick": 1,
+      "weapons:Shiv": 1,
+      "weapons:Kunai": 2,
+      "weapons:Swift Blade": 2,
+      "weapons:Imbued Dagger": 3,
+      "weapons:Stealth Knife": 3,
+      "weapons:Erudite Vector": 4,
+      "weapons:Balisong": 4,
+      "weapons:Assassin Tanto": 5,
+      "weapons:Sokka's Boomerang": 5,
+      "weapons:Ritual Dagger": 5,
+      "weapons:Bravestone's Knife": 6,
+      "weapons:Iced FlavorPop": 6,
+      "weapons:Cloudwalker Chakram": 6,
+      "weapons:Kingsguard": 6,
+      "weapons:Fountain Pen": 7,
+      "weapons:Juniper's Trowel": 7,
+      "weapons:Fishmonger": 7,
+      "weapons:Cookie Katar": 8,
+      "weapons:Levia Fang": 8,
+      "weapons:Troll Tooth": 8,
+      "weapons:Drillbit Dagger": 9,
+      "weapons:Luxurious Poignard": 9,
+      "weapons:Sultan Dagger": 9,
+      "weapons:Misericordia": 9,
+      "weapons:Lucky Strike": 10,
+      "weapons:Swan's Edge": 10,
+      "weapons:Nightmare Fellblade": 10,
+      "weapons:Ceremonial Katar": 10,
+      "weapons:Wiccan Dagger": 11,
+      "weapons:Kyoshi Warrior Fan": 11,
+      "weapons:Nightwing Bolt": 11,
+      "weapons:Last Breath": 11,
+      "weapons:Heartseeker": 11,
+      "weapons:Empress War Fan": 12,
+      "weapons:Celesteel Knuckles": 12,
+      "weapons:Opulent Tecpatl": 12,
+      "weapons:Sixth Sin": 12,
+      "weapons:Creature's Claw": 13,
+      "weapons:The Final Death": 13,
+      "weapons:Serial Quiller": 13,
+      "weapons:Ranger's Multitool": 13,
+      "weapons:Nocturne": 13,
+      "weapons:Electrifying Microphone": 14,
+      "weapons:Pizza Cutter": 14,
+      "weapons:Kraken Shank": 14,
+      "weapons:Mantis Sickle": 14,
+      "weapons:Platinum Katar": 15,
+      "weapons:Drakalos Dagger": 15,
+      "weapons:Windsworn": 15,
+      "weapons:Ghost Reaver": 15,
+      "weapons:Solaryn Sunslicer": 16,
+      "weapons:Cloudcarver": 16,
+      "weapons:Omnicarver": 16,
+      "weapons:Cudgel": 1,
+      "weapons:Darkwood Branch": 2,
+      "weapons:Spiked Cudgel": 2,
+      "weapons:Liberty Mace": 3,
+      "weapons:Warhammer": 3,
+      "weapons:Inflatable Maul": 4,
+      "weapons:Morning Star": 4,
+      "weapons:The Dead Weight": 5,
+      "weapons:First Morning Star": 5,
+      "weapons:Flanged Mace": 5,
+      "weapons:Titan Scepter": 6,
+      "weapons:Troublin Bludgeon": 6,
+      "weapons:Skull Crusher": 6,
+      "weapons:Button Masher": 7,
+      "weapons:Meteor Hammer": 7,
+      "weapons:Evening Star": 7,
+      "weapons:Mouse's Torch": 8,
+      "weapons:Peppermint Mallet": 8,
+      "weapons:Whack-O'-Lantern": 8,
+      "weapons:Powder Keg": 8,
+      "weapons:Tower of Thorns": 9,
+      "weapons:Striped Star": 9,
+      "weapons:Wallace Mallet": 9,
+      "weapons:Tenderizer": 9,
+      "weapons:Maker's Hammer": 10,
+      "weapons:Plumber's Hammer": 10,
+      "weapons:Mundra's Masher": 10,
+      "weapons:Opulent Maul": 10,
+      "weapons:Nautilus": 10,
+      "weapons:Sokka's Club": 11,
+      "weapons:Gaia Maul": 11,
+      "weapons:Sunglow Impact": 11,
+      "weapons:Thorium Hammer": 11,
+      "weapons:Drill Breaker": 12,
+      "weapons:Merry Christmace": 12,
+      "weapons:Eggshell Smasher": 12,
+      "weapons:Mjölnir": 12,
+      "weapons:Leathermaster's Mallet": 13,
+      "weapons:The M.A.U.L.": 13,
+      "weapons:Platinum Maul": 13,
+      "weapons:Smash Hit": 13,
+      "weapons:Crag Guardian": 13,
+      "weapons:Backfire Hammer": 14,
+      "weapons:Heart Thumper": 14,
+      "weapons:Lordly Scepter": 14,
+      "weapons:Forsaken Censer": 14,
+      "weapons:Ogre Lord Club": 14,
+      "weapons:Gilded Horsepower": 15,
+      "weapons:Four Wyrms Mace": 15,
+      "weapons:Hot Coconaught": 15,
+      "weapons:The Coconaught": 15,
+      "weapons:Antlered Warclub": 16,
+      "weapons:Draftmaker": 16,
+      "weapons:Pearlescent Nautilus": 16,
+      "weapons:Megaton Assimilator": 16,
+      "weapons:Javelin": 1,
+      "weapons:Hunting Spear": 2,
+      "weapons:Sturdy Pitchfork": 3,
+      "weapons:Bladed Spear": 3,
+      "weapons:Ranseur": 4,
+      "weapons:Warlord Halberd": 5,
+      "weapons:Bunbun Lance": 5,
+      "weapons:Trishula": 5,
+      "weapons:Reaching Wishbone": 6,
+      "weapons:Cu Chulainn's Lance": 6,
+      "weapons:Triton Lance": 6,
+      "weapons:Spetum": 6,
+      "weapons:Slumberthorn Curse": 7,
+      "weapons:Warrior Assegai": 7,
+      "weapons:Twicicle Javelin": 7,
+      "weapons:Fangtian Huaji": 7,
+      "weapons:Royal Halberd": 7,
+      "weapons:Olympian Javelin": 8,
+      "weapons:Star Lancer": 8,
+      "weapons:Sunset Yari": 8,
+      "weapons:Champion Lance": 8,
+      "weapons:Glade Lance": 9,
+      "weapons:Blackthorn Razor": 9,
+      "weapons:Luxurious Spear": 9,
+      "weapons:Hoartooth Lance": 9,
+      "weapons:Wyvern Glaive": 9,
+      "weapons:Scream Amplifier": 10,
+      "weapons:Birdbane Halberd": 10,
+      "weapons:Longinus": 10,
+      "weapons:Stellaria": 10,
+      "weapons:Fangtian Ji": 11,
+      "weapons:Holy Night Lance": 11,
+      "weapons:Jester Jouster": 11,
+      "weapons:Titania's Gift": 11,
+      "weapons:Opulent Halberd": 12,
+      "weapons:Pokey Parasol": 12,
+      "weapons:Propeller-Pike": 12,
+      "weapons:Heaven's Wrath": 12,
+      "weapons:Tianlong Lance": 13,
+      "weapons:Dire Kakivak": 13,
+      "weapons:Riptide": 13,
+      "weapons:Blackened Bardiche": 13,
+      "weapons:Blaze of Glory": 14,
+      "weapons:One-Winged Halberd": 14,
+      "weapons:Neptune's Authority": 14,
+      "weapons:Papertape Poker": 15,
+      "weapons:Platinum Lance": 15,
+      "weapons:Twilight Brionac": 15,
+      "weapons:Blossomblade": 15,
+      "weapons:Poseidon's Might": 16,
+      "weapons:It From the Crypt": 16,
+      "weapons:Mundra's Crystal Spear": 16,
+      "weapons:Paradox Entity": 16,
+      "weapons:Tailwind": 1,
+      "weapons:Training Bow": 1,
+      "weapons:Elmwood Bow": 2,
+      "weapons:Grand Harp": 3,
+      "weapons:Reflex Bow": 3,
+      "weapons:Mundra's Hornbow": 4,
+      "weapons:Compound Bow": 4,
+      "weapons:Thunderbranch": 5,
+      "weapons:Hallowed Willow": 5,
+      "weapons:Deadeye": 5,
+      "weapons:Dragon Spine": 6,
+      "weapons:Bjorn's Bow": 6,
+      "weapons:Quetzal Wing": 6,
+      "weapons:Raptoria": 6,
+      "weapons:Darkeye's Bow": 7,
+      "weapons:Hotshot Bowgun": 7,
+      "weapons:L'Arabesque": 7,
+      "weapons:Cupid's Bow": 8,
+      "weapons:Yumi": 8,
+      "weapons:Horn of Light Lost": 9,
+      "weapons:Maplewood Gale": 9,
+      "weapons:Bramblebane": 9,
+      "weapons:Dragonwood Bow": 10,
+      "weapons:Jolly Ranger": 10,
+      "weapons:Gemini Strike": 10,
+      "weapons:Boughwrought Bow": 11,
+      "weapons:Rising Star": 11,
+      "weapons:Pinata Hunter": 11,
+      "weapons:Opulent Longbow": 11,
+      "weapons:Stormrend": 11,
+      "weapons:Elite Pathfinder": 12,
+      "weapons:Power Flipper": 12,
+      "weapons:Olympus": 12,
+      "weapons:Queen of Hearts": 13,
+      "weapons:Platinum Sniper": 13,
+      "weapons:Jindai Zakura": 13,
+      "weapons:Earthstrung Wings": 13,
+      "weapons:Grand Monarque": 13,
+      "weapons:Santa's Little Sniper": 14,
+      "weapons:Bloodmoon Nemesis": 14,
+      "weapons:Titan Shotkeeper": 14,
+      "weapons:Frostlancer": 14,
+      "weapons:Shooting Star": 15,
+      "weapons:Banana Royale": 15,
+      "weapons:Sacrilege": 15,
+      "weapons:Ornate Kaiyuan": 16,
+      "weapons:Pearlescent Bow": 16,
+      "weapons:King Kaching": 16,
+      "weapons:Anachron Resolute": 16,
+      "weapons:Baton": 1,
+      "weapons:Elvenwood Wand": 2,
+      "weapons:Hexer's Wand": 3,
+      "weapons:Steel Rod": 4,
+      "weapons:Peppermint Cane": 5,
+      "weapons:Star Rod": 5,
+      "weapons:Chōchin Gohei": 6,
+      "weapons:Sylvanel": 6,
+      "weapons:Owl Wing Wand": 7,
+      "weapons:Ruby Wand": 7,
+      "weapons:The Original": 8,
+      "weapons:Wand of Midas": 8,
+      "weapons:Equinox Rod": 9,
+      "weapons:Evergreen Wand": 9,
+      "weapons:Grimar's Grand Wand": 10,
+      "weapons:Astral Conductor": 10,
+      "weapons:Moonlight Wand": 11,
+      "weapons:Opulent Wand": 11,
+      "weapons:Draconic Eyestalk": 11,
+      "weapons:Fork of Roasting": 12,
+      "weapons:Ivory Queen Rod": 12,
+      "weapons:Herald of the End": 12,
+      "weapons:Caduceus": 13,
+      "weapons:Lampcaster": 13,
+      "weapons:Pyroquartz Rod": 13,
+      "weapons:Pollux Focus": 14,
+      "weapons:Platinum Wand": 14,
+      "weapons:Widowmaker's Invoker": 14,
+      "weapons:Rod of Porcelain": 15,
+      "weapons:Eclipsed Wand": 15,
+      "weapons:La Rose": 15,
+      "weapons:Grimar's Starcaller": 16,
+      "weapons:NEO Unknown": 16,
+      "weapons:Carved Branch": 1,
+      "weapons:Sturdy Cane": 2,
+      "weapons:Luxurious Stick": 3,
+      "weapons:Owl Perch": 3,
+      "weapons:Oak Staff": 3,
+      "weapons:Slithering Scepter": 4,
+      "weapons:Apprentice Staff": 4,
+      "weapons:Bo Staff": 4,
+      "weapons:Pizzamancer's Paddle": 5,
+      "weapons:Wiccan Broomstick": 5,
+      "weapons:Amber Staff": 5,
+      "weapons:Jade Scepter": 5,
+      "weapons:Elemental Dilettante": 6,
+      "weapons:Bug Catcher's Net": 6,
+      "weapons:Staff of Seasons": 6,
+      "weapons:Wizard Staff": 6,
+      "weapons:Lanternlight Holder": 7,
+      "weapons:Great Pagoda": 7,
+      "weapons:Mundra's Scepter": 7,
+      "weapons:Celestial Staff": 7,
+      "weapons:The Backscratcher": 8,
+      "weapons:Fluted Chime": 8,
+      "weapons:Phoenix Staff": 8,
+      "weapons:Imperial Aquila": 8,
+      "weapons:Zesty Scepter": 9,
+      "weapons:Tidebringer": 9,
+      "weapons:Transcendence": 9,
+      "weapons:Yawning Devourer": 10,
+      "weapons:Ashland Invoker": 10,
+      "weapons:Staff of Merriment": 10,
+      "weapons:Seraphim": 10,
+      "weapons:Gemologist Scepter": 11,
+      "weapons:Heartcaptor's Staff": 11,
+      "weapons:Ice Queen's Scepter": 11,
+      "weapons:Penumbra": 11,
+      "weapons:Tesla Powerstaff": 12,
+      "weapons:Pharaoh's Ankh": 12,
+      "weapons:Soulbinder Staff": 12,
+      "weapons:Opulent Staff": 12,
+      "weapons:Scepter of Xolimnul": 12,
+      "weapons:Platinum Scepter": 13,
+      "weapons:Yule's Herald": 13,
+      "weapons:Scepter of Ever-Wisdom": 13,
+      "weapons:Gravity Controller": 13,
+      "weapons:Cloud Nine": 13,
+      "weapons:Quetzadusa Staff": 14,
+      "weapons:Herald of Feykind": 14,
+      "weapons:Mother of Pearls": 14,
+      "weapons:Ebbstone Channeler": 14,
+      "weapons:Pure Heart Rod": 15,
+      "weapons:Royal Authority": 15,
+      "weapons:The Pain Brush": 15,
+      "weapons:Arcane Vane": 15,
+      "weapons:Tomb Staff of Doom": 16,
+      "weapons:Blackthorn Scepter": 16,
+      "weapons:Fragment of Apocal": 16,
+      "weapons:Dimensional Anchor": 16,
+      "weapons:Pellet Gun": 1,
+      "weapons:Handgun": 2,
+      "weapons:Smoothbore": 3,
+      "weapons:Snowball Launcher": 4,
+      "weapons:Long Rifle": 4,
+      "weapons:Blunderbuss": 5,
+      "weapons:Pellet Popper": 6,
+      "weapons:Banana Gun": 6,
+      "weapons:Boomstick": 6,
+      "weapons:Darkenbuss": 7,
+      "weapons:Kenora Mk. IV": 7,
+      "weapons:Rusty Shotty": 8,
+      "weapons:Prototype Gatling": 8,
+      "weapons:Handcask '65": 9,
+      "weapons:Dragonator": 9,
+      "weapons:Oxen Impact": 10,
+      "weapons:The Messenger": 10,
+      "weapons:Dogbone Blaster": 11,
+      "weapons:Opulent Pistol": 11,
+      "weapons:Omega Disintegrator": 11,
+      "weapons:Gift-Wrap Rifle": 12,
+      "weapons:Hotshot Carbine": 12,
+      "weapons:Blackbeard's Cannon": 12,
+      "weapons:Platinum Grenadier": 13,
+      "weapons:Particle Beam Rifle": 13,
+      "weapons:Sonic Trumpeteer": 13,
+      "weapons:Vainglory": 13,
+      "weapons:Wyrmbane Cannon": 14,
+      "weapons:Mini Buster": 14,
+      "weapons:Tesla Prototype": 14,
+      "weapons:Pistil Pistol": 14,
+      "weapons:Acidifier-X": 15,
+      "weapons:Royal Handcannon": 15,
+      "weapons:Particle Thrower": 15,
+      "weapons:Divine Eliminator": 15,
+      "weapons:Ivory Arsenal": 16,
+      "weapons:Solaryn Trifuser": 16,
+      "weapons:Water Gun": 16,
+      "weapons:Photon Phaser": 16,
+      "weapons:Light Crossbow": 1,
+      "weapons:Hand Crossbow": 2,
+      "weapons:Arbalest": 3,
+      "weapons:Cluckthrower": 4,
+      "weapons:Heavy Crossbow": 4,
+      "weapons:Hunter's Crossbow": 5,
+      "weapons:Primitech Slingshot": 6,
+      "weapons:Scorpio": 6,
+      "weapons:Double Crossbow": 7,
+      "weapons:Dra-Ko-Nu": 8,
+      "weapons:Chu-Ko-Nu": 8,
+      "weapons:Triple Crossbow": 9,
+      "weapons:Nightwing Caster": 10,
+      "weapons:Super Repeater": 10,
+      "weapons:Titan Crossbow": 11,
+      "weapons:Opulent Crossbow": 11,
+      "weapons:Leviathan": 11,
+      "weapons:Baross' Backup": 12,
+      "weapons:Godslayer Arbalest": 12,
+      "weapons:Somnus Boltcaster": 13,
+      "weapons:Primarosa": 13,
+      "weapons:Ironclad Grapple": 14,
+      "weapons:The Watcher": 14,
+      "weapons:Platinum Crossbow": 15,
+      "weapons:Dinosaur Hunter": 15,
+      "weapons:Seventh Wonder": 15,
+      "weapons:Soulflame Thrower": 16,
+      "weapons:Supernova Launcher": 16,
+      "weapons:Air Guitar": 3,
+      "weapons:Triangle": 3,
+      "weapons:Hunting Horn": 4,
+      "weapons:Woodland Lute": 5,
+      "weapons:Jack-o'-Bongo": 6,
+      "weapons:Melancholyr": 6,
+      "weapons:Ocarina of Rime": 7,
+      "weapons:Party Drums": 7,
+      "weapons:Snake Charmer": 8,
+      "weapons:Portable Gong": 9,
+      "weapons:Percussive Clam": 10,
+      "weapons:Strings of Misery": 11,
+      "weapons:Lyre of Desire": 11,
+      "weapons:Molten Rockstar": 12,
+      "weapons:Electro-Keytar": 13,
+      "weapons:Otherworldly Chime": 13,
+      "weapons:Rockin' Doubleneck": 14,
+      "weapons:Platinum Bell": 14,
+      "weapons:Elysium Skylophone": 14,
+      "weapons:Cosmic Trumpet": 14,
+      "weapons:Equine Liuqin": 15,
+      "weapons:Frogsong Gong": 15,
+      "weapons:Wendigo Drone": 15,
+      "weapons:MorphRanger Flute": 16,
+      "weapons:Drum of Everwar": 16,
+      "weapons:Alien Bell-Beacon": 16,
+      "weapons:Nihil Lyre": 16,
+      "weapons:Twin Khopesh": 5,
+      "weapons:Tonfas": 6,
+      "weapons:The Murder Two": 7,
+      "weapons:Magnet Mallets": 8,
+      "weapons:Roland's Own": 8,
+      "weapons:Radiant & Midnight": 9,
+      "weapons:Double Holohammers": 10,
+      "weapons:Jagged Duo": 10,
+      "weapons:Silken Assailants": 11,
+      "weapons:Kamaitachi Reflection": 12,
+      "weapons:Slice & Dice": 12,
+      "weapons:Crystal Destroyers": 13,
+      "weapons:Platinum Pair": 14,
+      "weapons:Elysium Reavers": 14,
+      "weapons:Twin Terroreyes": 15,
+      "weapons:Crushtacean Pincers": 15,
+      "weapons:Titan Admiral's Arms": 15,
+      "weapons:Nook & Cranny": 15,
+      "weapons:Feasters of Unlight": 16,
+      "weapons:Slaughter & Malice": 16,
+      "weapons:Dying Stars": 16,
+      "weapons:Natural Toxifier": 5,
+      "weapons:Sandstorm Catalyst": 6,
+      "weapons:Gaze of Horus": 7,
+      "weapons:Chronomantic Stasis": 8,
+      "weapons:Orb of Dark Might": 9,
+      "weapons:Confetti Harmonizer": 10,
+      "weapons:Saltwater Spray": 10,
+      "weapons:Beakstorm Ball": 11,
+      "weapons:Sealed Eruption": 12,
+      "weapons:Caged Nothingness": 13,
+      "weapons:Divine Coalescence": 14,
+      "weapons:Monster Catcher": 15,
+      "weapons:Platinum Orb": 15,
+      "weapons:Darkensmog": 15,
+      "weapons:Orb of Everhunger": 15,
+      "weapons:Aperture Catalyst": 16,
+      "weapons:Universe XVI": 16,
+      "weapons:Robust Extinctor": 6,
+      "weapons:Graceful Equity": 7,
+      "weapons:Bone Contraption": 8,
+      "weapons:Ripley's Scythe": 9,
+      "weapons:Faustian Bargain": 9,
+      "weapons:Frostlethal": 10,
+      "weapons:Scythingale": 11,
+      "weapons:Slim Reaper": 12,
+      "weapons:Impish Sicklescythe": 13,
+      "weapons:Void Accomplice": 13,
+      "weapons:Art of Regicide": 14,
+      "weapons:Jade Faucheur": 15,
+      "weapons:Stallion Scythe": 16,
+      "weapons:Esper Intemporal": 16,
+      "armor:Breastplate": 1,
+      "armor:Iron Mail": 2,
+      "armor:Scale Armor": 3,
+      "armor:Hauberk": 4,
+      "armor:Centurion Armor": 5,
+      "armor:Ceremonial Breastplate": 5,
+      "armor:Knight Breastplate": 5,
+      "armor:Hive Guard Plate": 6,
+      "armor:Thorn Baron Armor": 6,
+      "armor:Paladin Plate": 6,
+      "armor:Warlord Plate": 7,
+      "armor:Kyoshi Warrior Armor": 7,
+      "armor:Brinewater Do": 7,
+      "armor:Samurai Do": 7,
+      "armor:Santa's Guard Plate": 8,
+      "armor:Landsknecht Plate": 8,
+      "armor:General Plate": 8,
+      "armor:Argon's Armor": 9,
+      "armor:Star-Spangled Plate": 9,
+      "armor:Gaia Enforcer": 9,
+      "armor:Berserker Armor": 9,
+      "armor:Milesian Mail": 10,
+      "armor:Opulent Breastplate": 10,
+      "armor:Amber Citadel": 10,
+      "armor:Juggernaut Fortress": 10,
+      "armor:Sandstrider Armor": 11,
+      "armor:Fire Nation Armor": 11,
+      "armor:Canid Plate": 11,
+      "armor:Celesteel Plate": 11,
+      "armor:Lost Warrior's Plate": 12,
+      "armor:Tyrant Plate Armor": 12,
+      "armor:Oni Rōnin Armor": 12,
+      "armor:Vermilion Guard Plate": 12,
+      "armor:Xzyurnip Carapace": 13,
+      "armor:CM-73 Armor Frame": 13,
+      "armor:Titan Plate Armor": 13,
+      "armor:Magmacore Plate": 13,
+      "armor:Balefire Armor": 13,
+      "armor:Armor of Invincibility": 14,
+      "armor:Fimbulwinter Plate": 14,
+      "armor:Platinum Full Plate": 14,
+      "armor:Cursed King's Plate": 14,
+      "armor:Cobalt Plate Armor": 14,
+      "armor:Stone Jaguar Armor": 15,
+      "armor:Xenotype Exoskel": 15,
+      "armor:BIT.Runner Armor": 15,
+      "armor:Drakalos Armor": 15,
+      "armor:Teddy Bear Body": 15,
+      "armor:Behemoth Armor": 15,
+      "armor:MorphRanger Suit": 16,
+      "armor:General Brigandine": 16,
+      "armor:Forgotten Graveplate": 16,
+      "armor:Darkmatter Frame": 16,
+      "armor:Leather Armor": 1,
+      "armor:Gambeson": 2,
+      "armor:Doublet": 3,
+      "armor:Blizzard Armor": 4,
+      "armor:Studded Armor": 4,
+      "armor:Sky Pirate Outfit": 5,
+      "armor:Mundra's Tabard": 5,
+      "armor:Hide Armor": 5,
+      "armor:Solaryn Worker Wear": 6,
+      "armor:Pumpkin Armor": 6,
+      "armor:Glade Guard Armor": 6,
+      "armor:Savage Garb": 6,
+      "armor:Golden Fleece": 7,
+      "armor:Nightwing Mantle": 7,
+      "armor:Ninja Garb": 7,
+      "armor:Jester Outfit": 8,
+      "armor:Sokka's Outfit": 8,
+      "armor:Windrunner Armor": 8,
+      "armor:Polonia's Coat": 9,
+      "armor:Royal Attire": 9,
+      "armor:Smith Attire": 9,
+      "armor:Drakeskin Armor": 9,
+      "armor:Cloudwalker Armor": 10,
+      "armor:Swan's Garment": 10,
+      "armor:Corsair Mantle": 10,
+      "armor:Cat Burglar Outfit": 11,
+      "armor:Barkback's Armor": 11,
+      "armor:Opulent Armor": 11,
+      "armor:Everdusk Lord Attire": 11,
+      "armor:Desperado Outfit": 12,
+      "armor:Stylish Poncho": 12,
+      "armor:Shroud of the Lost": 12,
+      "armor:Dawn Thief Uniform": 12,
+      "armor:Leathermaster's Apron": 13,
+      "armor:Wayfinder's Outfit": 13,
+      "armor:Garbs of Morpheus": 13,
+      "armor:Wildhunt Leathers": 13,
+      "armor:Serpent Vestment": 14,
+      "armor:Lacrosse Set": 14,
+      "armor:Titan Admiral Coat": 14,
+      "armor:Soothsayer's Garbs": 14,
+      "armor:Ghostbusters Suit": 15,
+      "armor:Kintsugi Armor": 15,
+      "armor:Platinum Gambeson": 15,
+      "armor:Princely Attire": 15,
+      "armor:Sia's Fancy Outfit": 15,
+      "armor:Chrysalid Silks": 15,
+      "armor:Pearlescent Armor": 16,
+      "armor:Space Pirate Jacket": 16,
+      "armor:Horseman Armor": 16,
+      "armor:Clovered Gambeson": 16,
+      "armor:Voyager Biosuit": 16,
+      "armor:Shirt": 1,
+      "armor:Black Robe": 2,
+      "armor:Druid's Robe": 3,
+      "armor:Disciple's Robe": 4,
+      "armor:Tailor's Mantle": 5,
+      "armor:Explorer's Outfit": 5,
+      "armor:Scholar's Tunic": 5,
+      "armor:Waterproof Lilyrobe": 6,
+      "armor:Wizard Attire": 6,
+      "armor:Vestal Raiments": 6,
+      "armor:Witch's Outfit": 6,
+      "armor:Void Enrobed": 7,
+      "armor:Aang's Robe": 7,
+      "armor:Midnight Apparel": 7,
+      "armor:Blood Monarch Outfit": 8,
+      "armor:Luxurious Attire": 8,
+      "armor:Cupid's Robes": 8,
+      "armor:Shaman Vestment": 8,
+      "armor:Valet Uniform": 9,
+      "armor:Desert Threads": 9,
+      "armor:Ostara Vest": 9,
+      "armor:Astravestimenta": 9,
+      "armor:Elemental Supremacy": 10,
+      "armor:Republic Garments": 10,
+      "armor:Archmage Raiments": 10,
+      "armor:Archwizard Attire": 11,
+      "armor:Tiger Emperor's Robe": 11,
+      "armor:Moonlight Kimono": 11,
+      "armor:Djinn Robes": 11,
+      "armor:Ice Queen's Silks": 12,
+      "armor:Garb of the Primordial": 12,
+      "armor:Opulent Vestment": 12,
+      "armor:Soulbinder Regalia": 12,
+      "armor:Exarch Robes": 12,
+      "armor:Starlight Raiments": 13,
+      "armor:Gothita Frock Coat": 13,
+      "armor:Business Suit": 13,
+      "armor:Voidminster Habit": 13,
+      "armor:Fey Haute Couture": 14,
+      "armor:Wave Abbot Gi": 14,
+      "armor:Chronomancer's Robes": 14,
+      "armor:Archdruid Tunic": 14,
+      "armor:Phoenix Feathers": 15,
+      "armor:Pyromancer's Robe": 15,
+      "armor:Platinum Robe": 15,
+      "armor:Malady's Robe": 15,
+      "armor:Earthen Membrane": 15,
+      "armor:Deepsea Mageskin": 15,
+      "armor:Robes of the Underking": 16,
+      "armor:Reaper's Robes": 16,
+      "armor:Lethal Petal Robe": 16,
+      "armor:Worldshaper Robe": 16
+    };
+    const itemLevelGroupOverrides = {
+      "armor:Helmet": [1, 2, 3, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16],
+      "armor:Rogue Hat": [1, 1, 2, 3, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16],
+      "armor:Magician Hat": [1, 2, 3, 3, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 16, 16, 16],
+      "armor:Masks": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 16],
+      "armor:Gauntlets": [1, 2, 3, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 16, 16, 16],
+      "armor:Gloves": [1, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 16, 16, 16, 16],
+      "armor:Heavy Footwear": [1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 16, 16, 16],
+      "armor:Light Footwear": [1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16],
+      "misc:Herbal Medicine": [1, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 16, 16],
+      "misc:Potion": [1, 2, 3, 3, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16],
+      "misc:Spell": [1, 1, 2, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16],
+      "misc:Shield": [1, 2, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 16],
+      "misc:Ring": [1, 2, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16],
+      "misc:Amulet": [1, 2, 3, 3, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16],
+      "misc:Cloak": [3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16],
+      "misc:Familiar": [3, 4, 5, 6, 7, 7, 8, 9, 10, 11, 11, 12, 13, 14, 14, 15, 15, 16, 16],
+      "misc:Aurasong": [3, 4, 5, 6, 7, 7, 8, 9, 10, 11, 11, 12, 13, 13, 14, 14, 15, 15, 15, 15, 16, 16],
+      "misc:Quiver": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 15, 15, 16, 16, 16, 16],
+      "misc:Idol": [5, 6, 7, 8, 9, 10, 11, 11, 12, 12, 13, 13, 14, 15, 15, 15, 15, 16, 16, 16],
+      "misc:Meal": [3, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16],
+      "misc:Dessert": [3, 4, 5, 6, 6, 7, 7, 8, 9, 10, 11, 12, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16],
+      "stones:Runestone": [4, 7, 9, 12, 14],
+      "stones:Moonstone": [4, 7, 10, 12, 14],
+      "crystals:Fire": [4, 7, 9, 12, 14],
+      "crystals:Water": [4, 7, 9, 12, 14],
+      "crystals:Earth": [4, 7, 9, 12, 14],
+      "crystals:Air": [4, 7, 9, 12, 14],
+      "crystals:Light": [4, 7, 9, 12, 14],
+      "crystals:Dark": [4, 7, 9, 12, 14],
+      "crystals:Gold": [5, 10, 14],
+      "crystals:Spirit": [4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 7, 7, 7, 7, 7, 7, 7, 9, 9, 9, 9, 9, 9, 9, 9, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 14, 14, 14, 14, 14, 14, 14, 14, 16]
+    };
+    const itemUnlockGroupOverrides = {
+      "armor:Helmet": ["", "", "", "", "Jurassic Pack / Available in Antique Store", "Freedom Pack / Available in Antique Store", "Slimy Chest", "", "Haunted Castle Mega Pack / Available in Antique Store", "Fire Nation Superior Pack / Available in Antique Store", "Wild Love Mega Pack / Available in Antique Store", "", "Shop Titans Mega Pack / Available in Antique Store", "Beach Party Pack / Available in Antique Store", "Augustus Pack / Available in Antique Store", "", "Available in Antique Store", "Lunar New Year Pack / Available in Antique Store", "Timeworn Chest", "", "Augustus II Superior Pack / Available in Antique Store", "Fimbulwinter Mega Pack / Available in Antique Store", "", "Cyber Savior Pack", "Opulent Chest", "Thanksgiving Mega Pack / Available in Antique Store", "", "Xenotype Mega Pack / Available in Antique Store", "True Love Superior Pack / Available in Antique Store", "Dog Superior Pack / Available in Antique Store", "", "Olympus Mega Pack", "Pumpkin Party Mega Pack / Available in Antique Store", "Checkmate Mega Pack / Available in Antique Store", "", "Void Dimension Mega Pack / Available in Antique Store", "Platinum Chest", "Mecha Mega Pack / Available in Antique Store", "Sakura Superior Pack / Available in Antique Store", "", "Paladin Superior Pack / Available in Antique Store", "Beetle Superior Pack / Available in Antique Store", "The Moon Dragon", "Divine Chest", "", "Available in Antique Store", "Neonpunk Superior Pack II / Available in Antique Store", "Cursed King Mega Pack II / Available in Antique Store", "Plushie Mega Pack / Available in Antique Store", "", "", "Pearlescent Chest", "7th Anniversary Superior Pack", "Otherworldly Chest", ""],
+      "armor:Rogue Hat": ["Wooden Chest", "", "", "", "", "Pharaoh Mega Pack / Available in Antique Store", "Christmas Mega Pack / Available in Antique Store", "", "Traveling Merchant Mega Pack", "Porcelain Mega Pack / Available in Antique Store", "Valentine's Day Pack / Available in Antique Store", "", "Cheerful Comedian Pack / Available in Antique Store", "Harvest Season Pack / Available in Antique Store", "Ancient Chest", "", "Shop Titans Mega Pack / Available in Antique Store", "Musketeer Mega Pack / Available in Antique Store", "Available in Antique Store", "", "Minor Artifact Chest", "Oktoberfest Superior Pack / Available in Antique Store", "Forsaken Chest", "", "Cardboard Mega Pack / Available in Antique Store", "Republic Day Mega Pack / Available in Antique Store", "", "Opulent Chest", "Cat Superior Pack / Available in Antique Store", "Cinco de Mayo 2 Superior Pack / Available in Antique Store", "Bleak Chest", "", "Tsukimi Festival Mega Pack / Available in Antique Store", "Airship Riders Pack / Available in Antique Store", "Bunbun's Superior Pack / Available in Antique Store", "", "Neonpunk Superior Pack / Available in Antique Store", "Platinum Chest", "Wayfinder Superior Pack / Available in Antique Store", "True North Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Lacrosse Superior Pack / Available in Antique Store", "Divine Chest", "", "Year of the Horse Superior / Available in Antique Store", "Available in Antique Store", "1001 Nights Superior Pack / Available in Antique Store", "Scavenger Mega Pack / Available in Antique Store", "Prehistoric Chest", "", "Space Pirates Mega Pack", "", "Olympus Superior Pack", ""],
+      "armor:Magician Hat": ["", "", "Advanced Pack / Available in Antique Store", "", "", "Easter Galore Mega Pack / Available in Antique Store", "Slimy Chest", "", "Reaper Mega Pack", "Champions Clash Mega Pack / Available in Antique Store", "Swamp Survivor Mega Pack / Available in Antique Store", "", "Checkmate Mega Pack / Available in Antique Store", "Explorer Pack / Available in Antique Store", "", "Summer Vibes Mega Pack / Available in Antique Store", "Luxurious Chest", "", "Back to School Superior Offer / Available in Antique Store", "Victorian Superior Pack / Available in Antique Store", "", "Available in Antique Store", "Halloween Mega Pack / Available in Antique Store", "", "Snow Day Superior Pack / Available in Antique Store", "Victorian Spring Superior Offer / Available in Antique Store", "", "Bunny Superior Pack / Available in Antique Store", "Molten Chest", "Opulent Chest", "Cherry Blossoms Mega Pack / Available in Antique Store", "", "Magic Mega Pack / Available in Antique Store", "Gothita Superior Pack / Available in Antique Store", "Beach Day Superior Pack / Available in Antique Store", "Void Chest", "", "The Month of Lilu Superior Pack / Available in Antique Store", "Fire & Ice Mega Pack / Available in Antique Store", "Sunken Temple Superior Pack / Available in Antique Store", "Platinum Chest", "", "Retro Game Superior Pack / Available in Antique Store", "Of Ash and Fire Pack / Available in Antique Store", "Pumpkin Patch Mega Pack / Available in Antique Store", "Reinhold's Secret Offer / Available in Antique Store", "", "", "Major Artifact Chest", ""],
+      "armor:Masks": ["The Reaper", "The Reaper", "The Reaper", "The Reaper", "The Reaper", "The Reaper", "The Reaper", "The Reaper", "The Reaper", "The Reaper", "The Reaper", "Crystalline Power"],
+      "armor:Gauntlets": ["", "", "", "Mecha Mega Pack / Available in Antique Store", "Halloween Pack / Available in Antique Store", "", "Available in Antique Store", "Plushie Mega Pack / Available in Antique Store", "Merry Christmas Mega Pack / Available in Antique Store", "", "Oktoberfest Pack / Available in Antique Store", "Limestone Chest", "", "Sandwurm Mega Pack", "Fruity Mega Pack / Available in Antique Store", "Republic Day Mega Pack / Available in Antique Store", "", "Elysium Mega Pack / Available in Antique Store", "", "Lost Warrior's Pack / Available in Antique Store", "Luxurious Chest", "", "7th Anniversary Pack", "Winter Festivities Mega Pack / Available in Antique Store", "", "Valhalla Mega Pack / Available in Antique Store", "Goodbye Summer Superior Pack / Available in Antique Store", "Gaia's Superior Offer / Available in Antique Store", "", "Castle Superior Pack / Available in Antique Store", "Opulent Chest", "Wastelanders Mega Pack / Available in Antique Store", "", "Year of the Dragon Superior Pack / Available in Antique Store", "Platinum Chest", "Arcade Superior Pack / Available in Antique Store", "", "Paladin Superior Pack / Available in Antique Store", "Christmas 2024 Mega Pack / Available in Antique Store", "Buggy Beetle Mega Pack / Available in Antique Store", "Super Superior Pack / Available in Antique Store", "", "Available in Antique Store", "Xenotype Superior Pack / Available in Antique Store", "Cursed King Superior Pack II / Available in Antique Store", "Scavenger Superior Pack / Available in Antique Store", "", "Cyber Savior Pack", "Meteor Zone Mega Pack", ""],
+      "armor:Gloves": ["", "", "Thanksgiving Pack / Available in Antique Store", "Frozen Chest", "", "Year of the Tiger Mega Pack / Available in Antique Store", "", "Sia Mega Pack / Available in Antique Store", "Easter Mega Pack / Available in Antique Store", "", "Limestone Chest", "New Year 2025 Mega Pack / Available in Antique Store", "", "Gothita Mega Pack / Available in Antique Store", "Cat's Luck Mega Pack / Available in Antique Store", "", "Lethal Petal Mega Pack", "Magic Mega Pack / Available in Antique Store", "Sakura Mega Pack / Available in Antique Store", "", "Bloodmoon Mega Pack / Available in Antique Store", "Available in Antique Store", "Oktoberfest Mega Pack / Available in Antique Store", "", "Opulent Chest", "Available in Antique Store", "Fortune Mega Pack / Available in Antique Store", "", "Spooktober Superior Pack / Available in Antique Store", "Pollux Mega Pack / Available in Antique Store", "", "Musketeer Superior Pack / Available in Antique Store", "Cinco de Mayo 3 Superior Pack / Available in Antique Store", "Molten Chest", "", "Festive Chest", "Magical Girl Mega Pack / Available in Antique Store", "Camping Superior Pack / Available in Antique Store", "", "Year of the Snake Mega Pack / Available in Antique Store", "Fire & Ice Superior Pack / Available in Antique Store", "Platinum Chest", "Back To School: Lacrosse Mega Pack / Available in Antique Store", "", "Pumpkin Patch Superior Pack / Available in Antique Store", "6th Anniversary Mega Pack / Available in Antique Store", "", "Tomb-Bound Chest", "Haunted Superior Pack", "Otherworldly Chest", ""],
+      "armor:Heavy Footwear": ["", "", "Hero Pack / Available in Antique Store", "", "Circus Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Slimy Chest", "", "Cinderlake Mega Pack / Available in Antique Store", "Dog's Fortune Mega Pack / Available in Antique Store", "", "Xenotype Mega Pack / Available in Antique Store", "Dungeon Explorer Offer! / Available in Antique Store", "", "Mecha Mega Pack / Available in Antique Store", "", "Lost Warrior's Pack / Available in Antique Store", "Fall Superior Offer / Available in Antique Store", "Luxurious Chest", "", "Available in Antique Store", "Easter Superior Offer / Available in Antique Store", "", "Merry Christmas Superior Pack / Available in Antique Store", "Liberty Mega Pack / Available in Antique Store", "", "Jurassic Superior Pack / Available in Antique Store", "Opulent Chest", "Fruity Mega Pack / Available in Antique Store", "Molten Chest", "", "Cyber Savior Pack", "New Year 2024 Superior Pack / Available in Antique Store", "Shop Titans Superior Pack / Available in Antique Store", "", "Major Artifact Chest", "Fimbulwinter Superior Pack / Available in Antique Store", "Oscar's Emporium Pack! / Available in Antique Store", "Dark Crusader Pack / Available in Antique Store", "", "Available in Antique Store", "Platinum Chest", "Krampus Mega Pack / Available in Antique Store", "Plush Superior Pack / Available in Antique Store", "", "Tomb-Bound Chest", "Meteor Zone Superior Pack", ""],
+      "armor:Light Footwear": ["", "Wooden Chest", "", "Augustus Pack / Available in Antique Store", "", "Spring Festivities Pack (Full) / Available in Antique Store", "", "The Month of Lilu Mega Pack! / Available in Antique Store", "Moon Festival Mega Pack / Available in Antique Store", "", "True North Mega Pack / Available in Antique Store", "Sultan's Finest Mega Pack / Available in Antique Store", "Cherry Blossoms Mega Pack / Available in Antique Store", "", "Cardboard Mega Pack / Available in Antique Store", "Pumpkin Patch Mega Pack / Available in Antique Store", "Available in Antique Store", "", "Back To School: Lacrosse Mega Pack / Available in Antique Store", "Bleakspire Mega Pack / Available in Antique Store", "Timeworn Chest", "", "Cinco de Mayo Superior Pack / Available in Antique Store", "Forsaken Chest", "", "Lethal Petal Mega Pack", "Fairy Tales Pack / Available in Antique Store", "Year of The Ox Superior Offer / Available in Antique Store", "", "", "Opulent Chest", "Pollux Superior Pack / Available in Antique Store", "", "Junimay Mega Pack / Available in Antique Store", "Thanksgiving 2022 Mega Pack / Available in Antique Store", "Wild West Superior Pack / Available in Antique Store", "", "Void Superior Pack / Available in Antique Store", "Ancient Gods Superior Pack / Available in Antique Store", "Self-Care Superior Pack / Available in Antique Store", "Platinum Chest", "", "Heavy Metal Superior Pack / Available in Antique Store", "Bloodmoon Mega Pack / Available in Antique Store", "Summer Vibes Superior Pack / Available in Antique Store", "", "Of Ash and Fire Pack / Available in Antique Store", "Ice Cream Superior Pack / Available in Antique Store", "6th Anniversary Superior Pack / Available in Antique Store", "Sia Superior Pack / Available in Antique Store", "Prehistoric Chest", "", "Lucky Pack", ""],
+      "misc:Herbal Medicine": ["", "", "Holiday Pack / Available in Antique Store", "", "Available in Antique Store", "Thanksgiving Mega Pack / Available in Antique Store", "", "Thanksgiving 2022 Mega Pack / Available in Antique Store", "Harvest Season Pack / Available in Antique Store", "", "Wastelanders Mega Pack / Available in Antique Store", "Worker Duo Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Meteor Zone Mega Pack", "True Love Mega Pack / Available in Antique Store", "", "Reinhold's Secret Offer / Available in Antique Store", "Dungeon Luncheon Mega Pack / Available in Antique Store", "Timeworn Chest", "", "Luxurious Chest", "St. Patrick's Golden Offer / Available in Antique Store", "", "Year of the Horse Mega Pack / Available in Antique Store", "Wild Love Superior Offer / Available in Antique Store", "", "Sweet Superior Pack / Available in Antique Store", "Circus Mega Pack / Available in Antique Store", "Bleak Chest", "", "Fruity Superior Pack / Available in Antique Store", "Opulent Chest", "Cherry Blossom Superior Pack / Available in Antique Store", "", "New Year 2024 Mega Pack / Available in Antique Store", "Sweet Dreams Mega Pack / Available in Antique Store", "Music Superior Pack / Available in Antique Store", "", "Cozy Comforts Superior Pack / Available in Antique Store", "Sweet Serenade Superior Pack / Available in Antique Store", "Platinum Chest", "", "Cinderlake Volcano Mega Pack II / Available in Antique Store", "Light & Dark Superior Pack / Available in Antique Store", "", "Sandwurm Mega Pack", "Back to School Superior Pack", "Fairy Tales Superior Pack / Available in Antique Store", ""],
+      "misc:Potion": ["", "", "Back to School Pack / Available in Antique Store", "", "Ghostbusters Mega Pack / Available in Antique Store", "Victorian Spring Mega Pack / Available in Antique Store", "", "Champion Clash Mega Pack / Available in Antique Store", "", "Shop Titans Mega Pack / Available in Antique Store", "", "New Year 2026 Mega Pack / Available in Antique Store", "Cinco de Mayo 2 Mega Pack / Available in Antique Store", "Back to School Mega Pack", "", "Nilean Dynasty Mega Pack / Available in Antique Store", "Available in Antique Store", "Ancient Chest", "", "Year of the Dragon Mega Pack / Available in Antique Store", "Available in Antique Store", "Available in Antique Store", "Thanksgiving Pack / Available in Antique Store", "", "", "Worker Duo Superior Pack / Available in Antique Store", "Summetime Superior Pack / Available in Antique Store", "", "Available in Antique Store", "Available in Antique Store", "Opulent Chest", "Halloween Superior Offer / Available in Antique Store", "", "Swamp Survivor Mega Pack / Available in Antique Store", "Aurora Superior Pack / Available in Antique Store", "", "Sugar Shack Superior Pack / Available in Antique Store", "Beach Party Superior Pack / Available in Antique Store", "Molten Chest", "The Moon Dragon", "", "Self-Care Mega Pack / Available in Antique Store", "Office Mega Pack / Available in Antique Store", "Arcade Mega Pack / Available in Antique Store", "", "Cozy Comforts Mega Pack / Available in Antique Store", "Platinum Chest", "Elysium Mega Pack / Available in Antique Store", "Summer Vibes Mega Pack / Available in Antique Store", "", "Spellblade Superior Pack / Available in Antique Store", "Whispering Bog Vol II Mega Pack / Available in Antique Store", "Prehistoric Chest", "", "", "Tomb-Bound Chest", ""],
+      "misc:Spell": ["Wooden Chest", "", "", "", "Victorian Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Back to School Pack / Available in Antique Store", "Slimy Chest", "", "Demonic Mega Pact / Available in Antique Store", "Cursed King Mega Pack II / Available in Antique Store", "", "Holiday Pack / Available in Antique Store", "", "Polar Unicorn Mega Pack / Available in Antique Store", "Space Pirates Mega Pack", "Freedom Pack / Available in Antique Store", "", "Minor Artifact Chest", "Tamas Mega Pack / Available in Antique Store", "Fortune Mega Pack / Available in Antique Store", "", "Minor Artifact Chest", "Luxurious Chest", "Augustus II Mega Pack / Available in Antique Store", "", "Back to School Mega Pack", "Celtic Superior Offer / Available in Antique Store", "Available in Antique Store", "Mystic Duo Mega Pack / Available in Antique Store", "", "", "Tiger Superior Pack / Available in Antique Store", "Liberty Superior Pack / Available in Antique Store", "Bleak Chest", "", "Opulent Chest", "Valentine 2023 Superior Pack / Available in Antique Store", "New Year 2023 Mega Pack / Available in Antique Store", "Pharaoh Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Yuletide Mega Pack / Available in Antique Store", "Platinum Chest", "Void Chest", "", "The Month of Lilu Mega Pack! / Available in Antique Store", "Chronomancer Superior Pack / Available in Antique Store", "", "Darkenlord Superior Pack / Available in Antique Store", "Available in Antique Store", "The Moon Dragon", "", "Pearlescent Chest", "Reaper Superior Pack", "Otherworldly Chest", ""],
+      "misc:Shield": ["", "", "", "Frozen Chest", "", "Available in Antique Store", "Champions Clash Pack / Available in Antique Store", "Augustus Pack / Available in Antique Store", "", "Gaia's Mega Pack / Available in Antique Store", "Valhalla Mega Pack / Available in Antique Store", "", "Retro Gaming Mega Pack / Available in Antique Store", "Goodbye Summer Pack / Available in Antique Store", "", "", "The Colorful Artist Mega Pack / Available in Antique Store", "Wayfinder Mega Pack / Available in Antique Store", "", "Luxurious Chest", "Easter Superior Pack / Available in Antique Store", "St. Patrick's Day Pack (Full) / Available in Antique Store", "Forsaken Chest", "", "Available in Antique Store", "Jurassic Mega Parck / Available in Antique Store", "Dragon Siblings Mega Pack / Available in Antique Store", "", "Solaryn Mega Pack", "Snow Day Mega Pack / Available in Antique Store", "Bee's Knees Superior Pack / Available in Antique Store", "", "Ancient Warrior Mega Pack / Available in Antique Store", "2023 Superior Pack / Available in Antique Store", "Opulent Chest", "Shop Titans Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Mecha Superior Pack / Available in Antique Store", "The Moon Dragon", "Beach Day Mega Pack / Available in Antique Store", "", "Paladin Mega Pack / Available in Antique Store", "Pizza Superior Pack / Available in Antique Store", "Cursed King Mega Pack / Available in Antique Store", "Divine Chest", "", "Cardboard Mega Pack / Available in Antique Store", "Available in Antique Store", "Platinum Chest", "", "Tomb-Bound Chest", "Polonia Superior Pack", "", "Demonic Mega Pact / Available in Antique Store", ""],
+      "misc:Ring": ["", "", "Frozen Chest", "", "Valentine's Day Pack / Available in Antique Store", "", "", "Immortal Mega Pack / Available in Antique Store", "Cinco de Mayo Mega Pack / Available in Antique Store", "", "Sunken Temple Mega Pack / Available in Antique Store", "Lunar New Year Mega Pack / Available in Antique Store", "Liberty Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Hero Pack / Available in Antique Store", "Ancient Chest", "", "Camping Mega Pack / Available in Antique Store", "Available in Antique Store", "", "Luxurious Chest", "Back to School Mega Pack / Available in Antique Store", "Spring Festivities Pack (Full) / Available in Antique Store", "", "Easter Galore Mega Pack / Available in Antique Store", "Winter Superior Offer / Available in Antique Store", "Sunken Chest", "", "New Year Superior Pack / Available in Antique Store", "Super Sweet Mega Pack / Available in Antique Store", "", "Opulent Chest", "Sugar Shack Mega Pack / Available in Antique Store", "Ancient Warrior Superior Pack / Available in Antique Store", "Polar Superior Pack / Available in Antique Store", "", "Nilean Dynasty Mega Pack / Available in Antique Store", "Platinum Chest", "Mid-Autumn Superior Pack / Available in Antique Store", "", "The Monk Mega Pack / Available in Antique Store", "Superhero Mega Pack / Available in Antique Store", "Divine Chest", "", "Platinum Chest", "Porcelain Superior Pack / Available in Antique Store", "Colorful Superior Pack / Available in Antique Store", "", "Haunted Superior Pack", "Lethal Petal Superior Pack", ""],
+      "misc:Amulet": ["", "", "The Moon Dragon", "", "4th of July Pack / Available in Antique Store", "Frozen Chest", "", "Available in Antique Store", "Luxurious Chest", "St. Patrick's Day Pack (Full) / Available in Antique Store", "", "Cinco de Mayo 3 Mega Pack / Available in Antique Store", "Oktoberfest Mega Pack / Available in Antique Store", "", "The Monk Mega Pack / Available in Antique Store", "Sweet Dreams Mega Pack / Available in Antique Store", "Back to School Pack / Available in Antique Store", "", "Chronomancer Mega Pack / Available in Antique Store", "", "Dragon Siblings Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Champion Clash Mega Pack / Available in Antique Store", "", "Opulent Chest", "Fortune Superior Offer / Available in Antique Store", "Mystic Superior Offer / Available in Antique Store", "", "Fellgrove Superior Pack / Available in Antique Store", "Fire & Air Mega Pack / Available in Antique Store", "Troublin Superior Pack / Available in Antique Store", "Bleak Chest", "", "Junimay Superior Pack / Available in Antique Store", "Chronos Ruins Mega Pack / Available in Antique Store", "Arcade Superior Pack / Available in Antique Store", "Opulent Chest", "", "Magic Superior Pack / Available in Antique Store", "Platinum Chest", "Bleakspire Mega Pack / Available in Antique Store", "", "Major Artifact Chest", "New Year 2025 Superior / Available in Antique Store", "Olympus Games Mega Pack / Available in Antique Store", "Divine Chest", "", "Retro Game Pack / Available in Antique Store", "Jumanji Mega Pack / Available in Antique Store", "Magical Girl Superior Pack / Available in Antique Store", "Available in Antique Store", "Malady's Superior Pack / Available in Antique Store", "", "Traveling Merchant Superior Pack", "Demonic Superior Pact", ""],
+      "misc:Cloak": ["The Summoner", "The Summoner", "The Summoner", "Pumpkin Superior Pack / Available in Antique Store", "The Summoner", "The Summoner", "The Summoner", "Castle Superior Pack / Available in Antique Store", "The Summoner", "The Summoner", "Swamp Superior Pack / Available in Antique Store", "Opulent Chest", "The Summoner", "Junimay Superior Pack / Available in Antique Store", "Cherry Blossom Superior Pack / Available in Antique Store", "The Summoner", "Nilean Superior Pack / Available in Antique Store", "Mid-Autumn Superior Pack / Available in Antique Store", "Beach Day Superior Pack / Available in Antique Store", "The Summoner", "Available in Antique Store", "Beetle Superior Pack / Available in Antique Store", "The Summoner", "Cardboard Superior Pack / Available in Antique Store", "Platinum Chest", "Sia Superior Pack / Available in Antique Store", "The Summoner", "Tomb-Bound Chest", "Space Pirates Superior Pack", "7th Anniversary Superior Pack", "The Summoner"],
+      "misc:Familiar": ["The Summoner", "The Summoner", "The Summoner", "The Summoner", "Year of the Horse Superior / Available in Antique Store", "The Summoner", "The Summoner", "The Summoner", "The Summoner", "Opulent Chest", "The Summoner", "The Summoner", "The Summoner", "Platinum Chest", "The Summoner", "Available in Antique Store", "The Summoner", "Reinhold's Secret Offer", "The Summoner"],
+      "misc:Aurasong": ["The Bard", "The Bard", "The Bard", "The Bard", "1001 Nights Superior Pack / Available in Antique Store", "The Bard", "The Bard", "The Bard", "The Bard", "Available in Antique Store", "The Bard", "The Bard", "Wonderland Superior Pack / Available in Antique Store", "The Bard", "Olympian Games Superior Pack / Available in Antique Store", "The Bard", "Neonpunk Superior Pack II / Available in Antique Store", "Platinum Chest", "Colorful Superior Pack / Available in Antique Store", "The Bard", "Back to School Superior Pack", "The Bard"],
+      "misc:Quiver": ["The Veteran", "The Veteran", "The Veteran", "The Veteran", "The Veteran", "The Veteran", "The Veteran", "The Veteran", "The Veteran", "Available in Antique Store", "The Veteran", "Platinum Chest", "Malady's Superior Pack / Available in Antique Store", "The Veteran", "Pearlescent Chest", "Wuxia Superior Pack", "Olympus Superior Pack", "The Veteran"],
+      "misc:Idol": ["The Storm Elemental", "The Storm Elemental", "The Storm Elemental", "The Storm Elemental", "The Storm Elemental", "The Storm Elemental", "Available in Antique Store", "The Storm Elemental", "Haunted Mega Pack", "The Storm Elemental", "Magical Girl Superior Pack / Available in Antique Store", "The Storm Elemental", "The Storm Elemental", "Spellblade Superior Pack / Available in Antique Store", "Jumanji Superior Pack / Available in Antique Store", "Platinum Chest", "The Storm Elemental", "Pearlescent Chest", "Anniversary Super Offer", "The Storm Elemental"],
+      "misc:Meal": ["", "Available in Antique Store", "", "1001 Nights Mega Pack / Available in Antique Store", "Available in Antique Store", "Available in Antique Store", "Sugar Shack Mega Pack / Available in Antique Store", "", "Cinderlake Volcano Mega Pack II / Available in Antique Store", "Arcade Mega Pack / Available in Antique Store", "Pizza Party Pack! / Available in Antique Store", "", "7th Anniversary Pack", "Sweet Serenade Mega Pack / Available in Antique Store", "New Year 2023 Mega Pack / Available in Antique Store", "", "Fire & Ice Mega Pack / Available in Antique Store", "Yuletide Mega Pack / Available in Antique Store", "", "Olympus Mega Pack", "Neonpunk Mega Pack / Available in Antique Store", "", "Available in Antique Store", "Festive Chest", "", "Available in Antique Store", "Traveling Merchant Mega Pack", "", "Opulent Chest", "", "Wonderland Superior Pack / Available in Antique Store", "Mid-Autumn Mega Pack / Available in Antique Store", "Cinderlake Superior Pack / Available in Antique Store", "", "Oscar's Warm Meal Pack / Available in Antique Store", "Available in Antique Store", "Dungeon Luncheon Mega Pack / Available in Antique Store", "", "Platinum Chest", "King Reinhold Mega Pack / Available in Antique Store", "Cursed King Superior Pack II / Available in Antique Store", "", "Solaryn Mega Pack", "Otherworldly Chest", ""],
+      "misc:Dessert": ["The Baker", "The Baker", "The Baker", "Valentine 2023 Superior Pack / Available in Antique Store", "The Baker", "Ice Cream Superior Pack / Available in Antique Store", "The Baker", "The Baker", "The Baker", "The Baker", "The Baker", "2023 Superior Pack / Available in Antique Store", "Opulent Chest", "Reinhold's Secret Offer / Available in Antique Store", "The Baker", "Reinhold's Secret Offer / Available in Antique Store", "Camping Superior Pack / Available in Antique Store", "The Baker", "Dungeon Luncheon Superior Pack / Available in Antique Store", "Platinum Chest", "The Baker", "Krampus Superior Pack / Available in Antique Store", "Cinderlake Volcano Superior II / Available in Antique Store", "The Baker", "Polonia Superior Pack", "Fairy Tales Superior Pack / Available in Antique Store", "The Baker"],
+      "stones:Runestone": ["The Wise Scholar", "The Wise Scholar", "The Wise Scholar", "The Wise Scholar", "The Wise Scholar"],
+      "stones:Moonstone": ["The Moon Dragon", "The Moon Dragon", "The Moon Dragon", "The Moon Dragon", "The Moon Dragon"],
+      "crystals:Fire": ["", "", "", "", ""],
+      "crystals:Water": ["", "", "", "", ""],
+      "crystals:Earth": ["", "", "", "", ""],
+      "crystals:Air": ["", "", "", "", ""],
+      "crystals:Light": ["", "", "", "", ""],
+      "crystals:Dark": ["", "", "", "", ""],
+      "crystals:Gold": ["Luxurious Chest", "Opulent Chest", "Platinum Chest"],
+      "crystals:Spirit": ["Available in Antique Store", "Available in Antique Store", "", "", "", "", "", "", "", "Luxurious Chest", "Cozy Comforts Mega Pack / Available in Antique Store", "", "", "", "", "", "", "Available in Antique Store", "", "", "", "", "", "", "", "Opulent Chest", "Available in Antique Store", "Krampus Superior Pack / Available in Antique Store", "Holiday 2022 Superior Pack / Available in Antique Store", "", "", "", "", "", "", "", "Scholastic Magic!", "Platinum Chest", "", "", "", "", "", "", ""]
+    };
+    const unlockedLabels = {
+      "weapons:Arboreal Blade": "Unlocked (Frozen Chest)",
+      "weapons:Zweihander": "Unlocked (Oktoberfest Pack / Available in Antique Store)",
+      "weapons:Imbued Blade": "Unlocked (Available in Antique Store)",
+      "weapons:Hero's Sword": "Unlocked (Hero Pack / Available in Antique Store)",
+      "weapons:Chocolicious Blade": "Unlocked (Super Sweet Mega Pack / Available in Antique Store)",
+      "weapons:Serrated Cinquedea": "Unlocked (Autumn Mega Package / Available in Antique Store)",
+      "weapons:Ruler of Rulers": "Unlocked (Office Mega Pack / Available in Antique Store)",
+      "weapons:Battle Dadao": "Unlocked (Wuxia Mega Pack)",
+      "weapons:Chronos Runeblade": "Unlocked (Chronos Ruins Mega Pack / Available in Antique Store)",
+      "weapons:Bitterblack Blade": "Unlocked (Cursed King Mega Pack / Available in Antique Store)",
+      "weapons:Hackrazor Edge": "Unlocked (Neonpunk Mega Pack II / Available in Antique Store)",
+      "weapons:Damocles": "Unlocked (Timeworn Chest)",
+      "weapons:Luxurious Macuahuitl": "Unlocked (Luxurious Chest)",
+      "weapons:Crystalline Rapier": "Unlocked (Available in Antique Store)",
+      "weapons:Seafarer Blade": "Unlocked (Champion Clash Superior Pack / Available in Antique Store)",
+      "weapons:Gentleman's Blade": "Unlocked (Victorian Mega Pack / Available in Antique Store)",
+      "weapons:Caladbolg": "Unlocked (Sunken Chest)",
+      "weapons:Dragon Dao": "Unlocked (Dragon Siblings Superior Offer / Available in Antique Store)",
+      "weapons:Tiger Blade": "Unlocked (Available in Antique Store)",
+      "weapons:Elegant Rapier": "Unlocked (Victorian Spring Mega Pack / Available in Antique Store)",
+      "weapons:Tsukuyomi": "Unlocked (Moon Festival Superior Pack / Available in Antique Store)",
+      "weapons:First Class Cutlass": "Unlocked (Polonia Mega Pack)",
+      "weapons:Titan Sword": "Unlocked (Shop Titans Superior Pack / Available in Antique Store)",
+      "weapons:Opulent Brand": "Unlocked (Opulent Chest)",
+      "weapons:Épée d'Artagnan": "Unlocked (Musketeer Mega Pack / Available in Antique Store)",
+      "weapons:Thorn of Scorn": "Unlocked (Pumpkin Superior Pack / Available in Antique Store)",
+      "weapons:Plasma Saber": "Unlocked (Available in Antique Store)",
+      "weapons:T-Rex Buster": "Unlocked (Jam-packed Jurassic Pack! / Available in Antique Store)",
+      "weapons:Zeus Thunderblade": "Unlocked (Ancient Gods Mega Pack / Available in Antique Store)",
+      "weapons:Platinum Greatsword": "Unlocked (Platinum Chest)",
+      "weapons:Materia Blade": "Unlocked (Retro Gaming Mega Pack / Available in Antique Store)",
+      "weapons:Twin Fangs": "Unlocked (Available in Antique Store)",
+      "weapons:Kiku-Ichimonji": "Unlocked (Major Artifact Chest)",
+      "weapons:Succubus Martyr": "Unlocked (Prehistoric Chest)",
+      "weapons:Sword of the Sightless": "Unlocked (Available in Antique Store)",
+      "weapons:Twice Cursed": "Unlocked (Darkenlord Mega Pack / Available in Antique Store)",
+      "weapons:Wolfbane Scissors": "Unlocked (Fairy Tales Pack / Available in Antique Store)",
+      "weapons:Unearthed Blade": "Unlocked (Tomb-Bound Chest)",
+      "weapons:Grim & Grin": "Unlocked (Haunted Mega Pack)",
+      "weapons:Axe of Sept": "Unlocked (7th Anniversary Pack)",
+      "weapons:Sundera Cataclys": "Unlocked (Spellblade Mega Pack / Antique Store)",
+      "weapons:Scrap Chak-a-Chop": "Unlocked (Scavenger Mega Pack / Antique Store)",
+      "weapons:Bogbound Terror": "Unlocked (Whispering Bog Superior Pack / Antique Store)",
+      "weapons:Judgment Forgotten": "Unlocked (Flashback Pack! / Antique Store)",
+      "weapons:Judgment": "Unlocked (Elysium Superior Pack / Antique Store)",
+      "weapons:Axe of Wroth": "Unlocked (Divine Chest)",
+      "weapons:Nilean Dawn": "Unlocked (Nilean Superior Pack / Antique Store)",
+      "weapons:Platinum War Axe": "Unlocked (Platinum Chest)",
+      "weapons:Moltin' Crabcracker": "Unlocked (Cinderlake Mega Pack / Antique Store)",
+      "weapons:Apex Goraxe": "Unlocked (Jurassic Pack / Antique Store)",
+      "weapons:Lover's Quarrel": "Unlocked (Valentine 2023 Mega Pack / Antique Store)",
+      "weapons:Onyx King Axe": "Unlocked (Checkmate Superior Pack / Antique Store)",
+      "weapons:Archfiend Dominion": "Unlocked (Demonic Mega Pact / Antique Store)",
+      "weapons:Jötunnbane": "Unlocked (Valhalla Superior Pack / Antique Store)",
+      "weapons:Shroom Doom": "Unlocked (Goodbye Summer Pack / Antique Store)",
+      "weapons:Beeswaxe": "Unlocked (Bee's Knees Mega Pack / Antique Store)",
+      "weapons:Kodiak Kleaver": "Unlocked (Wild Love Mega Pack / Antique Store)",
+      "weapons:Opulent Grandaxe": "Unlocked (Opulent Chest)",
+      "weapons:Terra Tyrannis": "Unlocked (Sunken Chest)",
+      "weapons:Copper Bite": "Unlocked (Year of the Snake Mega Pack / Antique Store)",
+      "weapons:Axe of The Fifth": "Unlocked (Cinco de Mayo Mega Pack / Antique Store)",
+      "weapons:Purgatory": "Unlocked (Forsaken Chest)",
+      "weapons:Pickaxe of Greed": "Unlocked (Minor Artifact Chest)",
+      "weapons:Qian Chopper": "Unlocked (Antique Store)",
+      "weapons:Krooked Handaxe": "Unlocked (Krampus Mega Pack / Antique Store)",
+      "weapons:Stonesplitter": "Unlocked (Ancient Chest)",
+      "weapons:Mesmerite Chopper": "Unlocked (Darkenlord Mega Pack / Antique Store)",
+      "weapons:Raptor Reaper": "Unlocked (Pollux Mega Pack / Antique Store)",
+      "weapons:Cold Iron Axe": "Unlocked (Snow Day Mega Pack / Antique Store)",
+      "weapons:Companion Axe": "Unlocked (Expert Pack / Antique Store)",
+      "weapons:Dismantler's Pickaxe": "Unlocked (Antique Store)",
+      "weapons:Molten Voulge": "Unlocked (Frozen Chest)",
+      "weapons:Explorer's Axe": "Unlocked (Explorer Pack / Antique Store)",
+      "weapons:Ice Pick": "Unlocked (Wooden Chest)",
+      "weapons:Kunai": "Unlocked (Starter Pack / Antique Store)",
+      "weapons:Imbued Dagger": "Unlocked (Antique Store)",
+      "weapons:Erudite Vector": "Unlocked (Back to School Mega Pack / Antique Store)",
+      "weapons:Assassin Tanto": "Unlocked (Champions Clash Pack / Antique Store)",
+      "weapons:Sokka's Boomerang": "Unlocked (Antique Store)",
+      "weapons:Bravestone's Knife": "Unlocked (Jumanji Mega Pack / Antique Store)",
+      "weapons:Iced FlavorPop": "Unlocked (Beach Day Mega Pack / Antique Store)",
+      "weapons:Cloudwalker Chakram": "Unlocked (Year Of The Ox Mega Pack / Antique Store)",
+      "weapons:Fountain Pen": "Unlocked (Antique Store)",
+      "weapons:Juniper's Trowel": "Unlocked (Junimay Mega Pack / Antique Store)",
+      "weapons:Cookie Katar": "Unlocked (Christmas 2024 Mega Pack / Antique Store)",
+      "weapons:Levia Fang": "Unlocked (Timeworn Chest)",
+      "weapons:Luxurious Poignard": "Unlocked (Luxurious Chest)",
+      "weapons:Sultan Dagger": "Unlocked (Sultan's Superior Offer / Antique Store)",
+      "weapons:Lucky Strike": "Unlocked (Sia Special Offer! / Antique Store)",
+      "weapons:Swan's Edge": "Unlocked (Champions Clash Mega Pack / Antique Store)",
+      "weapons:Nightmare Fellblade": "Unlocked (Sunken Chest)",
+      "weapons:Wiccan Dagger": "Unlocked (Wiccan Magic Mega Pack / Antique Store)",
+      "weapons:Kyoshi Warrior Fan": "Unlocked (Earth Kingdom Superior Pack / Antique Store)",
+      "weapons:Nightwing Bolt": "Unlocked (Spooktober Mega Pack / Antique Store)",
+      "weapons:Last Breath": "Unlocked (Bleak Chest)",
+      "weapons:Empress War Fan": "Unlocked (Lunar New Year Mega Pack / Antique Store)",
+      "weapons:Celesteel Knuckles": "Unlocked (Wastelanders Superior Pack / Antique Store)",
+      "weapons:Opulent Tecpatl": "Unlocked (Opulent Chest)",
+      "weapons:Creature's Claw": "Unlocked (Void Dimension Mega Pack / Antique Store)",
+      "weapons:The Final Death": "Unlocked (Antique Store)",
+      "weapons:Serial Quiller": "Unlocked (Bleakspire Superior Pack / Antique Store)",
+      "weapons:Ranger's Multitool": "Unlocked (Camping Mega Pack / Antique Store)",
+      "weapons:Electrifying Microphone": "Unlocked (Heavy Metal Mega Pack / Antique Store)",
+      "weapons:Pizza Cutter": "Unlocked (Pizza Mega Pack / Antique Store)",
+      "weapons:Kraken Shank": "Unlocked (Antique Store)",
+      "weapons:Platinum Katar": "Unlocked (Platinum Chest)",
+      "weapons:Drakalos Dagger": "Unlocked (Jurassic Mega Parck / Antique Store)",
+      "weapons:Windsworn": "Unlocked (Antique Store)",
+      "weapons:Solaryn Sunslicer": "Unlocked (Solaryn Superior Pack)",
+      "weapons:Cloudcarver": "Unlocked (Otherworldly Chest)",
+      "weapons:Antlered Warclub": "Unlocked (Festive Chest)",
+      "weapons:Draftmaker": "Unlocked (Back to School Mega Pack)",
+      "weapons:Pearlescent Nautilus": "Unlocked (Pearlescent Chest)",
+      "weapons:Gilded Horsepower": "Unlocked (Year of the Horse Mega Pack / Antique Store)",
+      "weapons:Four Wyrms Mace": "Unlocked (Antique Store)",
+      "weapons:Hot Coconaught": "Unlocked (Prehistoric Chest)",
+      "weapons:Backfire Hammer": "Unlocked (Major Artifact Chest)",
+      "weapons:Heart Thumper": "Unlocked (Sweet Serenade Mega Pack / Antique Store)",
+      "weapons:Lordly Scepter": "Unlocked (King's Vault Pack! / Antique Store)",
+      "weapons:Forsaken Censer": "Unlocked (Antique Store)",
+      "weapons:Leathermaster's Mallet": "Unlocked (Tamas Superior Pack / Antique Store)",
+      "weapons:The M.A.U.L.": "Unlocked (Neonpunk Mega Pack / Antique Store)",
+      "weapons:Platinum Maul": "Unlocked (Platinum Chest)",
+      "weapons:Smash Hit": "Unlocked (Music Mega Pack / Antique Store)",
+      "weapons:Drill Breaker": "Unlocked (Space Pirates Mega Pack)",
+      "weapons:Merry Christmace": "Unlocked (Holiday 2022 Mega Pack / Antique Store)",
+      "weapons:Eggshell Smasher": "Unlocked (Bunbun's Mega Pack / Antique Store)",
+      "weapons:Sokka's Club": "Unlocked (Water & Earth Mega Pack / Antique Store)",
+      "weapons:Gaia Maul": "Unlocked (Gaia's Mega Pack / Antique Store)",
+      "weapons:Sunglow Impact": "Unlocked (Bleak Chest)",
+      "weapons:Maker's Hammer": "Unlocked (Antique Store)",
+      "weapons:Plumber's Hammer": "Unlocked (Retro Game Pack / Antique Store)",
+      "weapons:Mundra's Masher": "Unlocked (The Moon Dragon)",
+      "weapons:Opulent Maul": "Unlocked (Opulent Chest)",
+      "weapons:Tower of Thorns": "Unlocked (Antique Store)",
+      "weapons:Striped Star": "Unlocked (4th of July Superior Offer / Antique Store)",
+      "weapons:Wallace Mallet": "Unlocked (Humble Beginnings Pack / Antique Store)",
+      "weapons:Mouse's Torch": "Unlocked (Jumanji Mega Pack / Antique Store)",
+      "weapons:Peppermint Mallet": "Unlocked (Holiday Pack / Antique Store)",
+      "weapons:Whack-O'-Lantern": "Unlocked (Halloween Pack / Antique Store)",
+      "weapons:Button Masher": "Unlocked (Retro Arcade Mega Pack / Antique Store)",
+      "weapons:Meteor Hammer": "Unlocked (Ancient Chest)",
+      "weapons:Titan Scepter": "Unlocked (6th Anniversary Mega Pack / Antique Store)",
+      "weapons:Troublin Bludgeon": "Unlocked (Troublin Trouble Mega Pack / Antique Store)",
+      "weapons:The Dead Weight": "Unlocked (Antique Store)",
+      "weapons:First Morning Star": "Unlocked (New Year Mega Pack / Antique Store)",
+      "weapons:Inflatable Maul": "Unlocked (Summertime Mega Pack / Antique Store)",
+      "weapons:Liberty Mace": "Unlocked (Freedom Pack / Antique Store)",
+      "weapons:Darkwood Branch": "Unlocked (Wooden Chest)",
+      "weapons:Poseidon's Might": "Unlocked (Olympus Mega Pack)",
+      "weapons:It From the Crypt": "Unlocked (Tomb-Bound Chest)",
+      "weapons:Mundra's Crystal Spear": "Unlocked (The Moon Dragon)",
+      "weapons:Papertape Poker": "Unlocked (Cardboard Superior Pack / Antique Store)",
+      "weapons:Platinum Lance": "Unlocked (Platinum Chest)",
+      "weapons:Twilight Brionac": "Unlocked (Light & Dark Mega Pack / Antique Store)",
+      "weapons:Blaze of Glory": "Unlocked (New Year 2025 Mega Pack / Antique Store)",
+      "weapons:One-Winged Halberd": "Unlocked (Flashback Pack! / Antique Store)",
+      "weapons:Tianlong Lance": "Unlocked (Year of the Dragon Mega Pack / Antique Store)",
+      "weapons:Dire Kakivak": "Unlocked (True North Superior Pack / Antique Store)",
+      "weapons:Riptide": "Unlocked (Void Chest)",
+      "weapons:Opulent Halberd": "Unlocked (Opulent Chest)",
+      "weapons:Pokey Parasol": "Unlocked (Beach Party Pack / Antique Store)",
+      "weapons:Propeller-Pike": "Unlocked (Airship Superior Pack / Antique Store)",
+      "weapons:Fangtian Ji": "Unlocked (Wuxia Mega Pack)",
+      "weapons:Holy Night Lance": "Unlocked (Merry Christmas Mega Pack / Antique Store)",
+      "weapons:Jester Jouster": "Unlocked (Circus Superior Pack / Antique Store)",
+      "weapons:Scream Amplifier": "Unlocked (Heavy Metal Mega Pack / Antique Store)",
+      "weapons:Birdbane Halberd": "Unlocked (Thanksgiving Superior Offer / Antique Store)",
+      "weapons:Longinus": "Unlocked (Sunken Chest)",
+      "weapons:Glade Lance": "Unlocked (Grand Fey Mega Pack / Antique Store)",
+      "weapons:Blackthorn Razor": "Unlocked (Antique Store)",
+      "weapons:Luxurious Spear": "Unlocked (Luxurious Chest)",
+      "weapons:Hoartooth Lance": "Unlocked (Worker Duo Mega Pack / Antique Store)",
+      "weapons:Olympian Javelin": "Unlocked (Olympus Games Mega Pack / Antique Store)",
+      "weapons:Star Lancer": "Unlocked (New Year 2024 Mega Pack / Antique Store)",
+      "weapons:Sunset Yari": "Unlocked (Tsukimi Festival Mega Pack / Antique Store)",
+      "weapons:Slumberthorn Curse": "Unlocked (Fairy Tales Pack / Antique Store)",
+      "weapons:Warrior Assegai": "Unlocked (Ancient Warrior Mega Pack / Antique Store)",
+      "weapons:Twicicle Javelin": "Unlocked (Aurora Mega Pack / Antique Store)",
+      "weapons:Fangtian Huaji": "Unlocked (Antique Store)",
+      "weapons:Reaching Wishbone": "Unlocked (Lucky Pack)",
+      "weapons:Cu Chulainn's Lance": "Unlocked (Celtic Attire Mega Pack / Antique Store)",
+      "weapons:Triton Lance": "Unlocked (Limestone Chest)",
+      "weapons:Warlord Halberd": "Unlocked (Lunar New Year Pack / Antique Store)",
+      "weapons:Bunbun Lance": "Unlocked (Bunbun's Mega Pack / Antique Store)",
+      "weapons:Sturdy Pitchfork": "Unlocked (Harvest Season Pack / Antique Store)",
+      "weapons:Ornate Kaiyuan": "Unlocked (Wuxia Superior Pack)",
+      "weapons:Pearlescent Bow": "Unlocked (Pearlescent Chest)",
+      "weapons:King Kaching": "Unlocked (Lucky Pack)",
+      "weapons:Shooting Star": "Unlocked (New Year 2026 Mega Pack / Antique Store)",
+      "weapons:Banana Royale": "Unlocked (Ice Cream Mega Pack / Antique Store)",
+      "weapons:Santa's Little Sniper": "Unlocked (Christmas 2024 Superior / Antique Store)",
+      "weapons:Bloodmoon Nemesis": "Unlocked (Bloodmoon Superior Pack / Antique Store)",
+      "weapons:Titan Shotkeeper": "Unlocked (Shop Titans Mega Pack / Antique Store)",
+      "weapons:Queen of Hearts": "Unlocked (Wonderland Mega Pack / Antique Store)",
+      "weapons:Platinum Sniper": "Unlocked (Platinum Chest)",
+      "weapons:Jindai Zakura": "Unlocked (Sakura Mega Pack / Antique Store)",
+      "weapons:Earthstrung Wings": "Unlocked (Void Chest)",
+      "weapons:Elite Pathfinder": "Unlocked (Thanksgiving Superior Pack / Antique Store)",
+      "weapons:Power Flipper": "Unlocked (Retro Arcade Mega Pack / Antique Store)",
+      "weapons:Boughwrought Bow": "Unlocked (Swamp Superior Pack / Antique Store)",
+      "weapons:Rising Star": "Unlocked (New Year Mega Pack / Antique Store)",
+      "weapons:Pinata Hunter": "Unlocked (Cinco de Mayo 2 Mega Pack / Antique Store)",
+      "weapons:Opulent Longbow": "Unlocked (Opulent Chest)",
+      "weapons:Dragonwood Bow": "Unlocked (Antique Store)",
+      "weapons:Jolly Ranger": "Unlocked (Christmas Mega Pack / Antique Store)",
+      "weapons:Horn of Light Lost": "Unlocked (Light & Dark Mega Pack / Antique Store)",
+      "weapons:Maplewood Gale": "Unlocked (Autumn Mega Package / Antique Store)",
+      "weapons:Cupid's Bow": "Unlocked (Valentine's Day Pack / Antique Store)",
+      "weapons:Darkeye's Bow": "Unlocked (Superhero Mega Pack / Antique Store)",
+      "weapons:Hotshot Bowgun": "Unlocked (Wild West Mega Pack / Antique Store)",
+      "weapons:Dragon Spine": "Unlocked (Antique Store)",
+      "weapons:Bjorn's Bow": "Unlocked (Antique Store)",
+      "weapons:Quetzal Wing": "Unlocked (Limestone Chest)",
+      "weapons:Thunderbranch": "Unlocked (Antique Store)",
+      "weapons:Hallowed Willow": "Unlocked (Spooktober Mega Pack / Antique Store)",
+      "weapons:Mundra's Hornbow": "Unlocked (The Moon Dragon)",
+      "weapons:Grand Harp": "Unlocked (Sia's Offer / Antique Store)",
+      "weapons:Tailwind": "Unlocked (Wooden Chest)",
+      "weapons:Baton": "Unlocked (The Wise Scholar)",
+      "weapons:Elvenwood Wand": "Unlocked (The Wise Scholar)",
+      "weapons:Hexer's Wand": "Unlocked (The Wise Scholar)",
+      "weapons:Steel Rod": "Unlocked (The Wise Scholar)",
+      "weapons:Peppermint Cane": "Unlocked (Christmas Superior Offer / Antique Store)",
+      "weapons:Star Rod": "Unlocked (The Wise Scholar)",
+      "weapons:Chōchin Gohei": "Unlocked (Tsukimi Superior Pack / Antique Store)",
+      "weapons:Sylvanel": "Unlocked (The Wise Scholar)",
+      "weapons:Owl Wing Wand": "Unlocked (Champions Superior Offer / Antique Store)",
+      "weapons:Ruby Wand": "Unlocked (The Wise Scholar)",
+      "weapons:The Original": "Unlocked (Magic Superior Pack / Antique Store)",
+      "weapons:Wand of Midas": "Unlocked (The Wise Scholar)",
+      "weapons:Equinox Rod": "Unlocked (Fall Superior Offer / Antique Store)",
+      "weapons:Evergreen Wand": "Unlocked (The Wise Scholar)",
+      "weapons:Grimar's Grand Wand": "Unlocked (Mystic Superior Offer / Antique Store)",
+      "weapons:Astral Conductor": "Unlocked (The Wise Scholar)",
+      "weapons:Moonlight Wand": "Unlocked (Moon Festival Superior Pack / Antique Store)",
+      "weapons:Opulent Wand": "Unlocked (Opulent Chest)",
+      "weapons:Draconic Eyestalk": "Unlocked (The Wise Scholar)",
+      "weapons:Fork of Roasting": "Unlocked (Sugar Shack Superior Pack / Antique Store)",
+      "weapons:Ivory Queen Rod": "Unlocked (Checkmate Superior Pack / Antique Store)",
+      "weapons:Herald of the End": "Unlocked (The Wise Scholar)",
+      "weapons:Caduceus": "Unlocked (Ancient Gods Superior Pack / Antique Store)",
+      "weapons:Lampcaster": "Unlocked (Gothita Superior Pack / Antique Store)",
+      "weapons:Pyroquartz Rod": "Unlocked (The Wise Scholar)",
+      "weapons:Pollux Focus": "Unlocked (The Month of Lilu Superior Pack / Antique Store)",
+      "weapons:Platinum Wand": "Unlocked (Platinum Chest)",
+      "weapons:Widowmaker's Invoker": "Unlocked (The Wise Scholar)",
+      "weapons:Rod of Porcelain": "Unlocked (Porcelain Superior Pack / Antique Store)",
+      "weapons:Eclipsed Wand": "Unlocked (Light & Dark Superior Pack / Antique Store)",
+      "weapons:La Rose": "Unlocked (The Wise Scholar)",
+      "weapons:NEO Unknown": "Unlocked (The Wise Scholar)",
+      "weapons:Tomb Staff of Doom": "Unlocked (Tomb-Bound Chest)",
+      "weapons:Blackthorn Scepter": "Unlocked (Lethal Petal Superior Pack)",
+      "weapons:Fragment of Apocal": "Unlocked (Otherworldly Chest)",
+      "weapons:Pure Heart Rod": "Unlocked (Magical Girl Mega Pack / Antique Store)",
+      "weapons:Royal Authority": "Unlocked (King Reinhold Superior Pack / Antique Store)",
+      "weapons:The Pain Brush": "Unlocked (The Colorful Artist Mega Pack / Antique Store)",
+      "weapons:Quetzadusa Staff": "Unlocked (Malady's Special Offer)",
+      "weapons:Herald of Feykind": "Unlocked (Grand Fey Mega Pack / Antique Store)",
+      "weapons:Mother of Pearls": "Unlocked (Sunken Temple Mega Pack / Antique Store)",
+      "weapons:Platinum Scepter": "Unlocked (Platinum Chest)",
+      "weapons:Yule's Herald": "Unlocked (Yuletide Superior Pack / Antique Store)",
+      "weapons:Gravity Controller": "Unlocked (Void Chest)",
+      "weapons:Pharaoh's Ankh": "Unlocked (Pharaoh Superior Pack / Antique Store)",
+      "weapons:Soulbinder Staff": "Unlocked (Immortal Mega Pack / Antique Store)",
+      "weapons:Opulent Staff": "Unlocked (Opulent Chest)",
+      "weapons:Heartcaptor's Staff": "Unlocked (True Love Mega Pack / Antique Store)",
+      "weapons:Ice Queen's Scepter": "Unlocked (Aurora Mega Pack / Antique Store)",
+      "weapons:Yawning Devourer": "Unlocked (Haunted Mega Pack)",
+      "weapons:Ashland Invoker": "Unlocked (Fiery Loot Pack! / Antique Store)",
+      "weapons:Staff of Merriment": "Unlocked (Christmas Superior Offer / Antique Store)",
+      "weapons:Zesty Scepter": "Unlocked (Summertime Mega Pack / Antique Store)",
+      "weapons:Tidebringer": "Unlocked (Forsaken Chest)",
+      "weapons:The Backscratcher": "Unlocked (Self-Care Mega Pack / Antique Store)",
+      "weapons:Fluted Chime": "Unlocked (Music Mega Pack / Antique Store)",
+      "weapons:Phoenix Staff": "Unlocked (Timeworn Chest)",
+      "weapons:Lanternlight Holder": "Unlocked (Antique Store)",
+      "weapons:Great Pagoda": "Unlocked (Mid-Autumn Mega Pack / Antique Store)",
+      "weapons:Mundra's Scepter": "Unlocked (The Moon Dragon)",
+      "weapons:Elemental Dilettante": "Unlocked (Spellblade Mega Pack / Antique Store)",
+      "weapons:Bug Catcher's Net": "Unlocked (Buggy Beetle Mega Pack / Antique Store)",
+      "weapons:Staff of Seasons": "Unlocked (Thanksgiving Pack / Antique Store)",
+      "weapons:Pizzamancer's Paddle": "Unlocked (Pizza Mega Pack / Antique Store)",
+      "weapons:Wiccan Broomstick": "Unlocked (Wiccan Magic Mega Pack / Antique Store)",
+      "weapons:Amber Staff": "Unlocked (Slimy Chest)",
+      "weapons:Slithering Scepter": "Unlocked (Malady's Welcome Mega Pack / Antique Store)",
+      "weapons:Apprentice Staff": "Unlocked (Deluxe Pack / Antique Store)",
+      "weapons:Luxurious Stick": "Unlocked (Luxurious Chest)",
+      "weapons:Owl Perch": "Unlocked (Lilu's Offer / Antique Store)",
+      "weapons:Ivory Arsenal": "Unlocked (Polonia Mega Pack)",
+      "weapons:Solaryn Trifuser": "Unlocked (Solaryn Superior Pack)",
+      "weapons:Photon Phaser": "Unlocked (The Crafty Engineer)",
+      "weapons:Acidifier-X": "Unlocked (Xenotype Superior Pack / Antique Store)",
+      "weapons:Royal Handcannon": "Unlocked (King Reinhold Superior Pack / Antique Store)",
+      "weapons:Particle Thrower": "Unlocked (Ghostbusters Mega Pack / Antique Store)",
+      "weapons:Divine Eliminator": "Unlocked (The Crafty Engineer)",
+      "weapons:Wyrmbane Cannon": "Unlocked (Major Artifact Chest)",
+      "weapons:Mini Buster": "Unlocked (Retro Gaming Superior Pack / Antique Store)",
+      "weapons:Tesla Prototype": "Unlocked (Reinhold's Secret Offer / Antique Store)",
+      "weapons:Pistil Pistol": "Unlocked (The Crafty Engineer)",
+      "weapons:Platinum Grenadier": "Unlocked (Platinum Chest)",
+      "weapons:Particle Beam Rifle": "Unlocked (Mecha Superior Pack / Antique Store)",
+      "weapons:Sonic Trumpeteer": "Unlocked (Music Superior Pack / Antique Store)",
+      "weapons:Vainglory": "Unlocked (The Crafty Engineer)",
+      "weapons:Gift-Wrap Rifle": "Unlocked (Holiday 2022 Superior Pack / Antique Store)",
+      "weapons:Hotshot Carbine": "Unlocked (Wild West Superior Pack / Antique Store)",
+      "weapons:Blackbeard's Cannon": "Unlocked (The Crafty Engineer)",
+      "weapons:Dogbone Blaster": "Unlocked (Dog Superior Pack / Antique Store)",
+      "weapons:Opulent Pistol": "Unlocked (Opulent Chest)",
+      "weapons:Omega Disintegrator": "Unlocked (The Crafty Engineer)",
+      "weapons:Oxen Impact": "Unlocked (Year of The Ox Superior Offer / Antique Store)",
+      "weapons:The Messenger": "Unlocked (The Crafty Engineer)",
+      "weapons:Handcask '65": "Unlocked (Oktoberfest Superior Pack / Antique Store)",
+      "weapons:Dragonator": "Unlocked (The Crafty Engineer)",
+      "weapons:Rusty Shotty": "Unlocked (Scavenger Superior Pack / Antique Store)",
+      "weapons:Prototype Gatling": "Unlocked (The Crafty Engineer)",
+      "weapons:Darkenbuss": "Unlocked (Rolan's Expedition Pack / Antique Store)",
+      "weapons:Kenora Mk. IV": "Unlocked (The Crafty Engineer)",
+      "weapons:Pellet Popper": "Unlocked (Arcade Superior Pack / Antique Store)",
+      "weapons:Banana Gun": "Unlocked (Fruity Superior Pack / Antique Store)",
+      "weapons:Boomstick": "Unlocked (The Crafty Engineer)",
+      "weapons:Blunderbuss": "Unlocked (The Crafty Engineer)",
+      "weapons:Snowball Launcher": "Unlocked (Winter Superior Offer / Antique Store)",
+      "weapons:Long Rifle": "Unlocked (The Crafty Engineer)",
+      "weapons:Smoothbore": "Unlocked (The Crafty Engineer)",
+      "weapons:Handgun": "Unlocked (The Crafty Engineer)",
+      "weapons:Pellet Gun": "Unlocked (The Crafty Engineer)",
+      "weapons:Light Crossbow": "Unlocked (The Crafty Engineer)",
+      "weapons:Hand Crossbow": "Unlocked (The Crafty Engineer)",
+      "weapons:Arbalest": "Unlocked (The Crafty Engineer)",
+      "weapons:Cluckthrower": "Unlocked (Thanksgiving Superior Offer / Antique Store)",
+      "weapons:Heavy Crossbow": "Unlocked (The Crafty Engineer)",
+      "weapons:Hunter's Crossbow": "Unlocked (The Crafty Engineer)",
+      "weapons:Primitech Slingshot": "Unlocked (Troublin Superior Pack / Antique Store)",
+      "weapons:Scorpio": "Unlocked (The Crafty Engineer)",
+      "weapons:Double Crossbow": "Unlocked (The Crafty Engineer)",
+      "weapons:Dra-Ko-Nu": "Unlocked (Dragon Siblings Superior Offer / Antique Store)",
+      "weapons:Chu-Ko-Nu": "Unlocked (The Crafty Engineer)",
+      "weapons:Triple Crossbow": "Unlocked (The Crafty Engineer)",
+      "weapons:Nightwing Caster": "Unlocked (Halloween Superior Offer / Antique Store)",
+      "weapons:Super Repeater": "Unlocked (The Crafty Engineer)",
+      "weapons:Titan Crossbow": "Unlocked (Reinhold's Secret Offer / Antique Store)",
+      "weapons:Opulent Crossbow": "Unlocked (Opulent Chest)",
+      "weapons:Leviathan": "Unlocked (The Crafty Engineer)",
+      "weapons:Baross' Backup": "Unlocked (Airship Superior Pack / Antique Store)",
+      "weapons:Godslayer Arbalest": "Unlocked (The Crafty Engineer)",
+      "weapons:Somnus Boltcaster": "Unlocked (Sweet Dreams Superior Pack / Antique Store)",
+      "weapons:Primarosa": "Unlocked (The Crafty Engineer)",
+      "weapons:Ironclad Grapple": "Unlocked (Antique Store)",
+      "weapons:The Watcher": "Unlocked (The Crafty Engineer)",
+      "weapons:Platinum Crossbow": "Unlocked (Platinum Chest)",
+      "weapons:Dinosaur Hunter": "Unlocked (Jurassic Superior Parck / Antique Store)",
+      "weapons:Seventh Wonder": "Unlocked (The Crafty Engineer)",
+      "weapons:Soulflame Thrower": "Unlocked (Reaper Superior Pack)",
+      "weapons:Supernova Launcher": "Unlocked (The Crafty Engineer)",
+      "weapons:Air Guitar": "Unlocked (Antique Store)",
+      "weapons:Triangle": "Unlocked (The Bard)",
+      "weapons:Hunting Horn": "Unlocked (The Bard)",
+      "weapons:Woodland Lute": "Unlocked (The Bard)",
+      "weapons:Jack-o'-Bongo": "Unlocked (Pumpkin Patch Superior Pack / Antique Store)",
+      "weapons:Melancholyr": "Unlocked (The Bard)",
+      "weapons:Ocarina of Rime": "Unlocked (Retro Game Pack / Antique Store)",
+      "weapons:Party Drums": "Unlocked (The Bard)",
+      "weapons:Snake Charmer": "Unlocked (The Bard)",
+      "weapons:Portable Gong": "Unlocked (The Bard)",
+      "weapons:Percussive Clam": "Unlocked (The Bard)",
+      "weapons:Lyre of Desire": "Unlocked (The Bard)",
+      "weapons:Molten Rockstar": "Unlocked (The Bard)",
+      "weapons:Electro-Keytar": "Unlocked (Neonpunk Superior Pack / Antique Store)",
+      "weapons:Otherworldly Chime": "Unlocked (The Bard)",
+      "weapons:Rockin' Doubleneck": "Unlocked (Heavy Metal Superior Pack / Antique Store)",
+      "weapons:Platinum Bell": "Unlocked (Platinum Chest)",
+      "weapons:Elysium Skylophone": "Unlocked (Skybound Melody Pack / Antique Store)",
+      "weapons:Cosmic Trumpet": "Unlocked (The Bard)",
+      "weapons:Equine Liuqin": "Unlocked (Antique Store)",
+      "weapons:Frogsong Gong": "Unlocked (Whispering Bog Superior Pack / Antique Store)",
+      "weapons:Wendigo Drone": "Unlocked (The Bard)",
+      "weapons:MorphRanger Flute": "Unlocked (Reinhold's Secret Offer)",
+      "weapons:Drum of Everwar": "Unlocked (Tomb-Bound Chest)",
+      "weapons:Alien Bell-Beacon": "Unlocked (Meteor Zone Superior Pack)",
+      "weapons:Nihil Lyre": "Unlocked (The Bard)",
+      "weapons:Twin Khopesh": "Unlocked (The Veteran)",
+      "weapons:Tonfas": "Unlocked (The Veteran)",
+      "weapons:The Murder Two": "Unlocked (The Veteran)",
+      "weapons:Magnet Mallets": "Unlocked (Rolan's Expedition Pack / Antique Store)",
+      "weapons:Roland's Own": "Unlocked (The Veteran)",
+      "weapons:Radiant & Midnight": "Unlocked (The Veteran)",
+      "weapons:Jagged Duo": "Unlocked (The Veteran)",
+      "weapons:Silken Assailants": "Unlocked (The Veteran)",
+      "weapons:Slice & Dice": "Unlocked (The Veteran)",
+      "weapons:Crystal Destroyers": "Unlocked (The Veteran)",
+      "weapons:Platinum Pair": "Unlocked (Platinum Chest)",
+      "weapons:Elysium Reavers": "Unlocked (The Veteran)",
+      "weapons:Twin Terroreyes": "Unlocked (Of Ash and Fire Pack / Antique Store)",
+      "weapons:Crushtacean Pincers": "Unlocked (Cinderlake Volcano Superior II / Antique Store)",
+      "weapons:Titan Admiral's Arms": "Unlocked (6th Anniversary Superior Pack / Antique Store)",
+      "weapons:Nook & Cranny": "Unlocked (The Veteran)",
+      "weapons:Feasters of Unlight": "Unlocked (Tomb-Bound Chest)",
+      "weapons:Slaughter & Malice": "Unlocked (Demonic Superior Pact)",
+      "weapons:Dying Stars": "Unlocked (The Veteran)",
+      "weapons:Universe XVI": "Unlocked (The Storm Elemental)",
+      "weapons:Monster Catcher": "Unlocked (Retro Game Superior Pack / Antique Store)",
+      "weapons:Platinum Orb": "Unlocked (Platinum Chest)",
+      "weapons:Darkensmog": "Unlocked (Darkenlord Superior Pack / Antique Store)",
+      "weapons:Orb of Everhunger": "Unlocked (The Storm Elemental)",
+      "weapons:Divine Coalescence": "Unlocked (The Storm Elemental)",
+      "weapons:Caged Nothingness": "Unlocked (The Storm Elemental)",
+      "weapons:Sealed Eruption": "Unlocked (The Storm Elemental)",
+      "weapons:Beakstorm Ball": "Unlocked (The Storm Elemental)",
+      "weapons:Confetti Harmonizer": "Unlocked (New Year 2026 Superior Pack / Antique Store)",
+      "weapons:Saltwater Spray": "Unlocked (The Storm Elemental)",
+      "weapons:Orb of Dark Might": "Unlocked (The Storm Elemental)",
+      "weapons:Chronomantic Stasis": "Unlocked (The Storm Elemental)",
+      "weapons:Gaze of Horus": "Unlocked (The Storm Elemental)",
+      "weapons:Sandstorm Catalyst": "Unlocked (The Storm Elemental)",
+      "weapons:Natural Toxifier": "Unlocked (The Storm Elemental)",
+      "weapons:Stallion Scythe": "Unlocked (Traveling Merchant Superior Pack)",
+      "weapons:Esper Intemporal": "Unlocked (The Reaper)",
+      "weapons:Jade Faucheur": "Unlocked (The Reaper)",
+      "weapons:Art of Regicide": "Unlocked (The Reaper)",
+      "weapons:Void Accomplice": "Unlocked (The Reaper)",
+      "weapons:Slim Reaper": "Unlocked (The Reaper)",
+      "weapons:Scythingale": "Unlocked (The Reaper)",
+      "weapons:Frostlethal": "Unlocked (The Reaper)",
+      "weapons:Ripley's Scythe": "Unlocked (Xzyurnip Tentalons Pack)",
+      "weapons:Faustian Bargain": "Unlocked (The Reaper)",
+      "weapons:Bone Contraption": "Unlocked (The Reaper)",
+      "weapons:Graceful Equity": "Unlocked (The Reaper)",
+      "weapons:Robust Extinctor": "Unlocked (The Reaper)",
+      "armor:MorphRanger Suit": "Unlocked (Cyber Savior Pack)",
+      "armor:General Brigandine": "Unlocked (Wuxia Mega Pack)",
+      "armor:Forgotten Graveplate": "Unlocked (Tomb-Bound Chest)",
+      "armor:Stone Jaguar Armor": "Unlocked (Jumanji Superior Pack / Antique Store)",
+      "armor:Xenotype Exoskel": "Unlocked (Xenotype Mega Pack / Antique Store)",
+      "armor:BIT.Runner Armor": "Unlocked (Neonpunk Mega Pack II / Antique Store)",
+      "armor:Drakalos Armor": "Unlocked (Jurassic Superior Parck / Antique Store)",
+      "armor:Teddy Bear Body": "Unlocked (Plush Superior Pack / Antique Store)",
+      "armor:Armor of Invincibility": "Unlocked (Major Artifact Chest)",
+      "armor:Fimbulwinter Plate": "Unlocked (Fimbulwinter Mega Pack / Antique Store)",
+      "armor:Platinum Full Plate": "Unlocked (Platinum Chest)",
+      "armor:Cursed King's Plate": "Unlocked (Cursed King Superior Pack / Antique Store)",
+      "armor:Xzyurnip Carapace": "Unlocked (Meteor Zone Mega Pack)",
+      "armor:CM-73 Armor Frame": "Unlocked (Mecha Mega Pack / Antique Store)",
+      "armor:Titan Plate Armor": "Unlocked (Shop Titans Mega Pack / Antique Store)",
+      "armor:Magmacore Plate": "Unlocked (Void Chest)",
+      "armor:Lost Warrior's Plate": "Unlocked (Chronos Ruins Superior Pack / Antique Store)",
+      "armor:Tyrant Plate Armor": "Unlocked (Haunted Castle Mega Pack / Antique Store)",
+      "armor:Oni Rōnin Armor": "Unlocked (Tsukimi Superior Pack / Antique Store)",
+      "armor:Sandstrider Armor": "Unlocked (Sandwurm Mega Pack)",
+      "armor:Fire Nation Armor": "Unlocked (Fire Nation Superior Pack / Antique Store)",
+      "armor:Canid Plate": "Unlocked (Dog's Fortune Mega Pack / Antique Store)",
+      "armor:Milesian Mail": "Unlocked (Celtic Attire Mega Pack / Antique Store)",
+      "armor:Opulent Breastplate": "Unlocked (Opulent Chest)",
+      "armor:Amber Citadel": "Unlocked (Sunken Chest)",
+      "armor:Argon's Armor": "Unlocked (Paladin Mega Pack / Antique Store)",
+      "armor:Star-Spangled Plate": "Unlocked (4th of July Pack / Antique Store)",
+      "armor:Gaia Enforcer": "Unlocked (Forsaken Chest)",
+      "armor:Santa's Guard Plate": "Unlocked (Holiday 2022 Mega Pack / Antique Store)",
+      "armor:Landsknecht Plate": "Unlocked (Oktoberfest Pack / Antique Store)",
+      "armor:Warlord Plate": "Unlocked (Lunar New Year Pack / Antique Store)",
+      "armor:Kyoshi Warrior Armor": "Unlocked (Earth Kingdom Superior Pack / Antique Store)",
+      "armor:Brinewater Do": "Unlocked (Ancient Chest)",
+      "armor:Hive Guard Plate": "Unlocked (Bee's Knees Mega Pack / Antique Store)",
+      "armor:Thorn Baron Armor": "Unlocked (Pumpkin Party Mega Pack / Antique Store)",
+      "armor:Centurion Armor": "Unlocked (Augustus II Mega Pack / Antique Store)",
+      "armor:Ceremonial Breastplate": "Unlocked (Slimy Chest)",
+      "armor:Pearlescent Armor": "Unlocked (Pearlescent Chest)",
+      "armor:Space Pirate Jacket": "Unlocked (Space Pirates Superior Pack)",
+      "armor:Horseman Armor": "Unlocked (Traveling Merchant Mega Pack)",
+      "armor:Ghostbusters Suit": "Unlocked (Antique Store)",
+      "armor:Kintsugi Armor": "Unlocked (Porcelain Mega Pack / Antique Store)",
+      "armor:Platinum Gambeson": "Unlocked (Platinum Chest)",
+      "armor:Princely Attire": "Unlocked (1001 Nights Mega Pack / Antique Store)",
+      "armor:Sia's Fancy Outfit": "Unlocked (Sia Mega Pack / Antique Store)",
+      "armor:Serpent Vestment": "Unlocked (Year of the Snake Superior / Antique Store)",
+      "armor:Lacrosse Set": "Unlocked (Back To School: Lacrosse Mega Pack / Antique Store)",
+      "armor:Titan Admiral Coat": "Unlocked (Shop Titans Superior Pack / Antique Store)",
+      "armor:Leathermaster's Apron": "Unlocked (Tamas Mega Pack / Antique Store)",
+      "armor:Wayfinder's Outfit": "Unlocked (Wayfinder Mega Pack / Antique Store)",
+      "armor:Garbs of Morpheus": "Unlocked (Sweet Dreams Superior Pack / Antique Store)",
+      "armor:Desperado Outfit": "Unlocked (Wild West Mega Pack / Antique Store)",
+      "armor:Stylish Poncho": "Unlocked (Cinco de Mayo 3 Mega Pack / Antique Store)",
+      "armor:Shroud of the Lost": "Unlocked (Molten Chest)",
+      "armor:Cat Burglar Outfit": "Unlocked (Cat's Luck Mega Pack / Antique Store)",
+      "armor:Barkback's Armor": "Unlocked (Troublin Trouble Mega Pack / Antique Store)",
+      "armor:Opulent Armor": "Unlocked (Opulent Chest)",
+      "armor:Cloudwalker Armor": "Unlocked (Year Of The Ox Mega Pack / Antique Store)",
+      "armor:Swan's Garment": "Unlocked (Champions Superior Offer / Antique Store)",
+      "armor:Polonia's Coat": "Unlocked (Polonia Mega Pack)",
+      "armor:Royal Attire": "Unlocked (King Reinhold Mega Pack / Antique Store)",
+      "armor:Smith Attire": "Unlocked (Wallace Superior Pack / Antique Store)",
+      "armor:Jester Outfit": "Unlocked (Joyful Jester Pack! / Antique Store)",
+      "armor:Sokka's Outfit": "Unlocked (Water & Earth Mega Pack / Antique Store)",
+      "armor:Golden Fleece": "Unlocked (Ancient Gods Mega Pack / Antique Store)",
+      "armor:Nightwing Mantle": "Unlocked (Halloween Mega Pack / Antique Store)",
+      "armor:Solaryn Worker Wear": "Unlocked (Solaryn Mega Pack)",
+      "armor:Pumpkin Armor": "Unlocked (Halloween Pack / Antique Store)",
+      "armor:Glade Guard Armor": "Unlocked (Limestone Chest)",
+      "armor:Sky Pirate Outfit": "Unlocked (Airship Riders Pack / Antique Store)",
+      "armor:Mundra's Tabard": "Unlocked (The Moon Dragon)",
+      "armor:Blizzard Armor": "Unlocked (Winter Festivities Mega Pack / Antique Store)",
+      "armor:Robes of the Underking": "Unlocked (Tomb-Bound Chest)",
+      "armor:Reaper's Robes": "Unlocked (Reaper Mega Pack)",
+      "armor:Lethal Petal Robe": "Unlocked (Lethal Petal Mega Pack)",
+      "armor:Phoenix Feathers": "Unlocked (Of Ash and Fire Pack / Antique Store)",
+      "armor:Pyromancer's Robe": "Unlocked (Antique Store)",
+      "armor:Platinum Robe": "Unlocked (Platinum Chest)",
+      "armor:Malady's Robe": "Unlocked (Malady's Welcome Mega Pack / Antique Store)",
+      "armor:Earthen Membrane": "Unlocked (Prehistoric Chest)",
+      "armor:Fey Haute Couture": "Unlocked (Fey Vestment Superior Pack / Antique Store)",
+      "armor:Wave Abbot Gi": "Unlocked (The Monk Superior Pack / Antique Store)",
+      "armor:Chronomancer's Robes": "Unlocked (Chronomancer Mega Pack / Antique Store)",
+      "armor:Starlight Raiments": "Unlocked (New Year 2026 Superior Pack / Antique Store)",
+      "armor:Gothita Frock Coat": "Unlocked (Gothita Mega Pack / Antique Store)",
+      "armor:Business Suit": "Unlocked (Office Superior Pack / Antique Store)",
+      "armor:Ice Queen's Silks": "Unlocked (Polar Unicorn Mega Pack / Antique Store)",
+      "armor:Garb of the Primordial": "Unlocked (Molten Chest)",
+      "armor:Opulent Vestment": "Unlocked (Opulent Chest)",
+      "armor:Soulbinder Regalia": "Unlocked (Immortal Superior Pack / Antique Store)",
+      "armor:Tiger Emperor's Robe": "Unlocked (Year of the Tiger Mega Pack / Antique Store)",
+      "armor:Moonlight Kimono": "Unlocked (Moon Festival Mega Pack / Antique Store)",
+      "armor:Elemental Supremacy": "Unlocked (Spellblade Mega Pack / Antique Store)",
+      "armor:Republic Garments": "Unlocked (Republic Day Superior Offer / Antique Store)",
+      "armor:Valet Uniform": "Unlocked (Wonderland Mega Pack / Antique Store)",
+      "armor:Desert Threads": "Unlocked (Sultan's Finest Mega Pack / Antique Store)",
+      "armor:Ostara Vest": "Unlocked (Easter Mega Pack / Antique Store)",
+      "armor:Blood Monarch Outfit": "Unlocked (Antique Store)",
+      "armor:Luxurious Attire": "Unlocked (Luxurious Chest)",
+      "armor:Cupid's Robes": "Unlocked (Valentine 2023 Mega Pack / Antique Store)",
+      "armor:Void Enrobed": "Unlocked (Void Dimension Mega Pack / Antique Store)",
+      "armor:Aang's Robe": "Unlocked (Fire & Air Mega Pack / Antique Store)",
+      "armor:Waterproof Lilyrobe": "Unlocked (Whispering Bog Vol II Mega Pack / Antique Store)",
+      "armor:Wizard Attire": "Unlocked (Mystic Duo Mega Pack / Antique Store)",
+      "armor:Vestal Raiments": "Unlocked (Limestone Chest)",
+      "armor:Tailor's Mantle": "Unlocked (Humble Beginnings Pack / Antique Store)",
+      "armor:Explorer's Outfit": "Unlocked (Explorer Pack / Antique Store)"
+    };
     let progress = loadProgress();
     let activeCategory = collections[0].id;
     let activeSubcategory = "All";
     let missingOnly = false;
+    let hideLockedChests = false;
+    let hideLockedNonChests = false;
     let searchTerm = "";
 
     function loadProgress() {
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-        return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+        const itemKeyMigrations = {
+          "weapons:Battle Axe": "weapons:Battleaxe",
+          "weapons:Dagger": "weapons:Swift Blade",
+          "weapons:Dirk": "weapons:Kingsguard",
+          "weapons:Kris": "weapons:Ritual Dagger",
+          "weapons:War Hammer": "weapons:Warhammer",
+          "weapons:Trident": "weapons:Trishula",
+          "weapons:Shortbow": "weapons:Training Bow",
+          "weapons:Longbow": "weapons:Elmwood Bow",
+          "weapons:Pistol": "weapons:Handgun",
+          "weapons:Crossbow": "weapons:Arbalest",
+          "weapons:Dragon Gao": "weapons:Dragon Dao",
+          "weapons:Girst Class Cutlass": "weapons:First Class Cutlass",
+          "weapons:Epee d'Artagnan": "weapons:Épée d'Artagnan",
+          "weapons:Thorn of Scord": "weapons:Thorn of Scorn"
+        };
+        [saved, ...Object.values(saved)].forEach(section => {
+          if (section && typeof section === "object" && !Array.isArray(section)) {
+            Object.entries(itemKeyMigrations).forEach(([oldItemKey, newItemKey]) => {
+              if (Object.prototype.hasOwnProperty.call(section, oldItemKey) &&
+                  !Object.prototype.hasOwnProperty.call(section, newItemKey)) {
+                section[newItemKey] = section[oldItemKey];
+                delete section[oldItemKey];
+              }
+            });
+          }
+        });
+        return saved;
       } catch (error) {
         console.warn("Could not read saved tracker progress.", error);
         return {};
@@ -353,13 +1760,59 @@
 
     function getEntries(collection) {
       return Object.entries(collection.groups).flatMap(([subcategory, names]) =>
-        names.map(name => ({ name, subcategory, key: `${collection.id}:${name}` }))
+        names.map((name, index) => ({ name, subcategory, key: `${collection.id}:${name}`, level: index + 1 }))
       );
+    }
+
+    function getItemLevel(entry) {
+      const collectionId = entry.key.slice(0, entry.key.indexOf(":"));
+      const groupLevels = itemLevelGroupOverrides[`${collectionId}:${entry.subcategory}`];
+      const groupLevel = groupLevels && groupLevels[entry.level - 1];
+      if (Number.isInteger(groupLevel) && groupLevel >= 1) return groupLevel;
+      const overriddenLevel = itemLevelOverrides[entry.key];
+      return Number.isInteger(overriddenLevel) && overriddenLevel >= 1 ? overriddenLevel : entry.level;
+    }
+
+    function isItemUnlocked(entry) {
+      return Boolean(progress.unlocked && progress.unlocked[entry.key]) ||
+        (entry.key === "weapons:Imbued Blade" && Boolean(progress.antiqueTokens && progress.antiqueTokens[entry.key]));
+    }
+
+    function getUnlockedLabel(entry) {
+      const collectionId = entry.key.slice(0, entry.key.indexOf(":"));
+      const groupSources = itemUnlockGroupOverrides[`${collectionId}:${entry.subcategory}`];
+      if (groupSources) {
+        const groupSource = groupSources[entry.level - 1];
+        return groupSource ? `Unlocked (${groupSource})` : "";
+      }
+      return unlockedLabels[entry.key] || "";
+    }
+
+    function isHiddenByUnlockFilter(entry) {
+      const unlockLabel = getUnlockedLabel(entry);
+      if (!unlockLabel || isItemUnlocked(entry)) return false;
+      const requiresChest = unlockLabel.toLocaleLowerCase().includes("chest");
+      return requiresChest ? hideLockedChests : hideLockedNonChests;
     }
 
     function getCollectedCount(entry) {
       const selected = progress[entry.key];
       return Array.isArray(selected) ? selected.filter(Boolean).length : 0;
+    }
+
+    function getSelectedLevels(type, key) {
+      const selected = progress[type] && progress[type][key];
+      const candidates = Array.isArray(selected)
+        ? selected.filter(level => [1, 2, 3].includes(level))
+        : Number.isInteger(selected) && selected >= 1 && selected <= 3
+          ? [1, 2, 3].slice(0, selected)
+          : [];
+      const levels = [];
+      for (const level of [1, 2, 3]) {
+        if (!candidates.includes(level)) break;
+        levels.push(level);
+      }
+      return levels;
     }
 
     function renderNavigation() {
@@ -369,7 +1822,10 @@
         const collected = entries.reduce((sum, entry) => sum + getCollectedCount(entry), 0);
         return `<button class="nav-button${collection.id === activeCategory ? " active" : ""}" type="button" data-category="${collection.id}" aria-current="${collection.id === activeCategory ? "page" : "false"}">
           <span class="nav-name"><span class="nav-icon" aria-hidden="true">${collection.icon}</span>${collection.label}</span>
-          <span class="nav-count">${collected}/${entries.length * tiers.length}</span>
+          <span class="nav-meta">
+            <span class="nav-count">${collected}/${entries.length * tiers.length}</span>
+            <span class="nav-percent">${Math.round(collected / (entries.length * tiers.length) * 100)}%</span>
+          </span>
         </button>`;
       }).join("");
       nav.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
@@ -397,19 +1853,42 @@
         const matchesSubcategory = activeSubcategory === "All" || entry.subcategory === activeSubcategory;
         const matchesSearch = !query || entry.name.toLocaleLowerCase().includes(query) || entry.subcategory.toLocaleLowerCase().includes(query);
         const matchesMissing = !missingOnly || getCollectedCount(entry) < tiers.length;
-        return matchesSubcategory && matchesSearch && matchesMissing;
+        return matchesSubcategory && matchesSearch && matchesMissing && !isHiddenByUnlockFilter(entry);
       });
 
       if (!entries.length) {
-        grid.innerHTML = `<div class="empty-state"><strong>No items found</strong>${missingOnly ? "Everything here is collected, or try a different search." : "Try another search or collection filter."}</div>`;
+        const emptyHint = missingOnly
+          ? "Everything here is collected or hidden by your filters, or try a different search."
+          : hideLockedChests || hideLockedNonChests
+            ? "Try another search or adjust the unlock filters."
+            : "Try another search or collection filter.";
+        grid.innerHTML = `<div class="empty-state"><strong>No items found</strong>${emptyHint}</div>`;
         return;
       }
 
       grid.innerHTML = entries.map(entry => {
         const selected = Array.isArray(progress[entry.key]) ? progress[entry.key] : [];
-        return `<article class="item-card">
+        const milestoneComplete = Boolean(progress.milestones && progress.milestones[entry.key]);
+        const starforgedComplete = Boolean(progress.starforged && progress.starforged[entry.key]);
+        const unlocked = isItemUnlocked(entry);
+        const unlockedLabel = getUnlockedLabel(entry);
+        const unlockedLabelMarkup = renderUnlockedLabel(unlockedLabel);
+        const unlockedControl = unlockedLabel
+          ? `<label class="unlocked-toggle"><input type="checkbox" data-unlocked="${escapeHTML(entry.key)}" ${unlocked ? "checked" : ""}><span>${unlockedLabelMarkup}</span></label>`
+          : "";
+        const unlockState = unlockedLabel ? (unlocked ? " unlocked" : " requires-unlock") : "";
+        const fullyComplete = getCollectedCount(entry) === tiers.length && milestoneComplete && starforgedComplete &&
+          getSelectedLevels("transcendent", entry.key).includes(3) &&
+          getSelectedLevels("ascension", entry.key).includes(3);
+        const ascensionLevels = getSelectedLevels("ascension", entry.key);
+        const transcendentLevels = getSelectedLevels("transcendent", entry.key);
+        const cardState = fullyComplete ? " fully-complete" : milestoneComplete ? " milestone-complete" : "";
+        return `<article class="item-card${cardState}${unlockState}">
           <div class="item-top">
-            <div class="item-title-wrap"><h4 class="item-title">${escapeHTML(entry.name)}</h4><div class="item-kind">${escapeHTML(entry.subcategory)}</div></div>
+            <div class="item-heading">
+              <span class="item-level" aria-label="Item level ${getItemLevel(entry)}">${getItemLevel(entry)}</span>
+              <div class="item-title-wrap"><div class="item-title-row"><h4 class="item-title">${escapeHTML(entry.name)}</h4>${unlockedControl}</div><div class="item-kind">${escapeHTML(entry.subcategory)}</div></div>
+            </div>
             <span class="item-count">${getCollectedCount(entry)}/5</span>
           </div>
           <div class="rarity-list" role="group" aria-label="${escapeHTML(entry.name)} qualities">
@@ -417,6 +1896,28 @@
               <input class="rarity-check" type="checkbox" id="${escapeHTML(entry.key)}-${index}" data-item="${escapeHTML(entry.key)}" data-tier="${index}" ${selected[index] ? "checked" : ""}>
               <label class="rarity-label" for="${escapeHTML(entry.key)}-${index}" title="${tier}">${tier}</label>
             </div>`).join("")}
+          </div>
+          <div class="item-milestones">
+            <div class="completion-toggles">
+              <label class="milestone-toggle">
+                <input type="checkbox" data-milestone="${escapeHTML(entry.key)}" ${milestoneComplete ? "checked" : ""}>
+                <span>Milestones 100%</span>
+              </label>
+              <label class="milestone-toggle">
+                <input type="checkbox" data-starforged="${escapeHTML(entry.key)}" ${starforgedComplete ? "checked" : ""}>
+                <span>Starforged 100%</span>
+              </label>
+            </div>
+            <div class="item-levels">
+              <div class="level-group" role="group" aria-label="${escapeHTML(entry.name)} Ascension level">
+                <span class="level-label">Ascension</span>
+                ${[1, 2, 3].map(level => `<button class="level-button" type="button" data-level-item="${escapeHTML(entry.key)}" data-level-type="ascension" data-level="${level}" aria-pressed="${ascensionLevels.includes(level) ? "true" : "false"}" ${level > 1 && !ascensionLevels.includes(level - 1) ? "disabled" : ""}>${level}</button>`).join("")}
+              </div>
+              <div class="level-group" role="group" aria-label="${escapeHTML(entry.name)} Transcendent level">
+                <span class="level-label">Transcendent</span>
+                ${[1, 2, 3].map(level => `<button class="level-button" type="button" data-level-item="${escapeHTML(entry.key)}" data-level-type="transcendent" data-level="${level}" aria-pressed="${transcendentLevels.includes(level) ? "true" : "false"}" ${level > 1 && !transcendentLevels.includes(level - 1) ? "disabled" : ""}>${level}</button>`).join("")}
+              </div>
+            </div>
           </div>
         </article>`;
       }).join("");
@@ -430,6 +1931,40 @@
         saveProgress();
         render();
       }));
+      grid.querySelectorAll("[data-milestone]").forEach(input => input.addEventListener("change", () => {
+        updateItemProgress("milestones", input.dataset.milestone, input.checked);
+      }));
+      grid.querySelectorAll("[data-starforged]").forEach(input => input.addEventListener("change", () => {
+        updateItemProgress("starforged", input.dataset.starforged, input.checked);
+      }));
+      grid.querySelectorAll("[data-unlocked]").forEach(input => input.addEventListener("change", () => {
+        const key = input.dataset.unlocked;
+        if (key === "weapons:Imbued Blade" && progress.antiqueTokens) {
+          delete progress.antiqueTokens[key];
+          if (!Object.keys(progress.antiqueTokens).length) delete progress.antiqueTokens;
+        }
+        updateItemProgress("unlocked", key, input.checked);
+      }));
+      grid.querySelectorAll("[data-level-item]").forEach(button => button.addEventListener("click", () => {
+        const key = button.dataset.levelItem;
+        const type = button.dataset.levelType;
+        const level = Number(button.dataset.level);
+        const selectedLevels = getSelectedLevels(type, key);
+        if (!selectedLevels.includes(level) && level > 1 && !selectedLevels.includes(level - 1)) return;
+        const updatedLevels = selectedLevels.includes(level)
+          ? selectedLevels.filter(selectedLevel => selectedLevel < level)
+          : [...selectedLevels, level];
+        updateItemProgress(type, key, updatedLevels.length ? updatedLevels : null);
+      }));
+    }
+
+    function updateItemProgress(type, key, value) {
+      if (!progress[type]) progress[type] = {};
+      if (value) progress[type][key] = value;
+      else delete progress[type][key];
+      if (!Object.keys(progress[type]).length) delete progress[type];
+      saveProgress();
+      renderItems(collections.find(item => item.id === activeCategory));
     }
 
     function renderSummary() {
@@ -452,6 +1987,11 @@
       })[character]);
     }
 
+    function renderUnlockedLabel(value) {
+      const antiqueStoreBadge = '<img class="antique-store-icon" src="https://playshoptitans.com/_next/image?url=%2Fassets%2Ficons%2Fglobal%2Ficon_global_antique_shard.png&amp;w=96&amp;q=50" alt="Available in Antique Store" title="Available in Antique Store">';
+      return value.split("Available in Antique Store").map(escapeHTML).join(antiqueStoreBadge);
+    }
+
     function render() {
       const collection = collections.find(item => item.id === activeCategory);
       document.getElementById("section-title").textContent = collection.label;
@@ -468,6 +2008,14 @@
     document.getElementById("missing-button").addEventListener("click", event => {
       missingOnly = !missingOnly;
       event.currentTarget.setAttribute("aria-pressed", String(missingOnly));
+      renderItems(collections.find(item => item.id === activeCategory));
+    });
+    document.getElementById("hide-locked-chests").addEventListener("change", event => {
+      hideLockedChests = event.currentTarget.checked;
+      renderItems(collections.find(item => item.id === activeCategory));
+    });
+    document.getElementById("hide-locked-non-chests").addEventListener("change", event => {
+      hideLockedNonChests = event.currentTarget.checked;
       renderItems(collections.find(item => item.id === activeCategory));
     });
     document.getElementById("reset-button").addEventListener("click", () => {
